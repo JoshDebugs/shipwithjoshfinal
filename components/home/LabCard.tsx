@@ -9,34 +9,27 @@ import {
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import type { LabProject } from "@/lib/data/ai-projects";
+import Link from "next/link";
+import { labStatusLabel, type LabProject } from "@/lib/data/ai-projects";
 
 const SPRING = { stiffness: 200, damping: 22, mass: 0.4 };
 const TILT_DEG = 5;
-
-const statusDot: Record<LabProject["status"], string> = {
-  shipped: "bg-fg",
-  wip: "bg-accent",
-  archived: "bg-muted",
-  "open-source": "bg-accent",
+const STATUS: Record<LabProject["status"], { dot: string; text: string }> = {
+  shipped: { dot: "bg-fg", text: "text-fg" },
+  wip: { dot: "bg-accent animate-pulse", text: "text-accent" },
+  archived: { dot: "bg-muted", text: "text-muted" },
+  "open-source": { dot: "bg-accent", text: "text-accent" },
 };
 
-const statusText: Record<LabProject["status"], string> = {
-  shipped: "text-fg",
-  wip: "text-accent",
-  archived: "text-muted",
-  "open-source": "text-accent",
-};
-
-const statusLabel: Record<LabProject["status"], string> = {
-  shipped: "shipped",
-  wip: "wip",
-  archived: "archived",
-  "open-source": "open source",
-};
-
-export function LabCard({ project }: { project: LabProject }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+/** One Lab build. The whole card opens its project page, /lab/[id]. */
+export function LabCard({
+  project,
+  index,
+}: {
+  project: LabProject;
+  index: number;
+}) {
+  const ref = useRef<HTMLElement>(null);
 
   // Mouse position within card (0–1 on each axis)
   const x = useMotionValue(0.5);
@@ -68,16 +61,11 @@ export function LabCard({ project }: { project: LabProject }) {
     y.set(0.5);
   };
 
-  const isLink = Boolean(project.href);
+  const status = STATUS[project.status];
 
   return (
-    <motion.a
+    <motion.article
       ref={ref}
-      href={project.href || "#"}
-      target={isLink ? "_blank" : undefined}
-      rel={isLink ? "noopener noreferrer" : undefined}
-      aria-disabled={!isLink}
-      data-cursor="hover"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={
@@ -90,7 +78,7 @@ export function LabCard({ project }: { project: LabProject }) {
           "--my": "50%",
         } as React.CSSProperties
       }
-      className="group relative block h-full overflow-hidden rounded-xl border border-line bg-bg-soft/40 transition-colors duration-300 hover:border-accent/40 will-change-transform"
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-bg-soft/40 transition-colors duration-300 hover:border-accent/40 will-change-transform"
     >
       {/* cursor-following glow */}
       <div
@@ -102,66 +90,50 @@ export function LabCard({ project }: { project: LabProject }) {
         aria-hidden
       />
 
-      {/* thumbnail / gradient placeholder */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-        {project.image ? (
+      {project.image && (
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
+          {/* decorative cover: the card's heading already names the project */}
           <Image
             src={project.image}
-            alt={project.name}
+            alt=""
             fill
-            sizes="(min-width: 1024px) 33vw, 100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
-        ) : (
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `
-                radial-gradient(circle at 25% 30%, rgba(197,255,61,0.08), transparent 50%),
-                radial-gradient(circle at 80% 75%, rgba(143,181,43,0.05), transparent 55%),
-                linear-gradient(135deg, #0f0f0f, #0a0a0a 80%)
-              `,
-            }}
-          >
-            <span className="absolute right-4 bottom-3 font-mono text-[11px] tracking-[0.3em] text-muted tabular">
-              {project.index}
-            </span>
-            <span className="absolute left-4 top-3 font-mono text-[9px] uppercase tracking-[0.25em] text-line">
-              // no preview yet
-            </span>
-          </div>
-        )}
-
-        {/* status pill */}
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-soft/85 backdrop-blur px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em]">
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${statusDot[project.status]} ${
-              project.status === "wip" ? "animate-pulse" : ""
-            }`}
-          />
-          <span className={statusText[project.status]}>
-            {statusLabel[project.status]}
-          </span>
-        </span>
-      </div>
+        </div>
+      )}
 
       {/* content */}
-      <div className="relative flex flex-col gap-3 p-5">
-        <div className="flex items-baseline gap-3">
-          <span className="font-mono text-[10px] tabular tracking-[0.22em] text-muted">
-            {project.index}
-          </span>
-          <h3 className="text-lg md:text-xl font-medium tracking-[-0.025em] text-fg leading-tight">
-            {project.name}
-          </h3>
+      <div className="@container relative flex flex-1 flex-col gap-3 p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-[10px] tabular tracking-[0.22em] text-muted">
+              {String(index).padStart(2, "0")}
+            </span>
+            <h3 className="text-lg md:text-xl font-medium tracking-[-0.025em] text-fg leading-tight">
+              {project.name}
+            </h3>
+          </div>
+
+          <div className="mt-0.5 flex shrink-0 items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em]">
+              <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+              <span className={status.text}>{labStatusLabel[project.status]}</span>
+            </span>
+            <span
+              aria-hidden
+              className="text-sm text-muted transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:text-accent"
+            >
+              →
+            </span>
+          </div>
         </div>
 
-        <p className="font-mono text-[11px] text-fg-soft leading-snug">
-          <span className="text-line">// </span>
-          {project.description}
+        <p className="text-[clamp(13px,6.2cqw,17px)] font-bold leading-snug tracking-[-0.015em] text-fg">
+          {project.tagline}
         </p>
 
-        <div className="mt-1 flex flex-wrap gap-1.5">
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
           {project.stack.map((s) => (
             <span
               key={s}
@@ -173,11 +145,19 @@ export function LabCard({ project }: { project: LabProject }) {
         </div>
       </div>
 
+      {/* the whole card is the link to its project page */}
+      <Link
+        href={`/lab/${project.id}`}
+        aria-label={`${project.name}: about the project`}
+        data-cursor="hover"
+        className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+      />
+
       {/* hairline accent rule on hover, bottom-left */}
       <span
         className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-500 group-hover:w-full"
         aria-hidden
       />
-    </motion.a>
+    </motion.article>
   );
 }

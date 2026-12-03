@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "covers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/lab-covers/render.mjs",
+    "shots": "node scripts/work-shots/capture.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

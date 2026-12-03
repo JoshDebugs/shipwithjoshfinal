@@ -52,17 +52,10 @@ export default async function CaseStudyPage({
 
   return (
     <main className="relative bg-bg">
-      {/* Top chrome */}
+      {/* Top chrome: the floating nav pill sits in the middle, so these stay at the edges */}
       <header className="relative z-10 flex items-center justify-between px-6 md:px-12 pt-6 md:pt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-soft">
         <Link
-          href="/"
-          className="hover:text-accent transition-colors"
-          data-cursor="hover"
-        >
-          shipwithjosh<span className="text-accent">.</span>com
-        </Link>
-        <Link
-          href="/#work"
+          href={`/#${project.id}`}
           className="group flex items-center gap-2 hover:text-accent transition-colors"
           data-cursor="hover"
         >

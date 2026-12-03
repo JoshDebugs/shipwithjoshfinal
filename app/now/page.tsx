@@ -175,7 +175,7 @@ export default function NowPage() {
 
           <p className="mt-6 max-w-2xl text-lg md:text-xl text-fg-soft leading-relaxed reveal">
             A snapshot of what&apos;s actually consuming my attention. Updated
-            monthly. If this page looks stale .{" "}
+            monthly. If this page looks stale:{" "}
             <span className="text-fg">ping me, I probably forgot</span>.
           </p>
         </section>

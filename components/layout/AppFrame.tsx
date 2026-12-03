@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactLenis } from "lenis/react";
+import { MobileNav } from "./MobileNav";
 import { ScrollProgress } from "./ScrollProgress";
 import { TopNav } from "./TopNav";
 
@@ -42,11 +43,13 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
         className="scroll-container"
         id="scroll-container"
       >
-        {/* TopNav is mounted inside the Lenis subtree so `useLenis()`
+        {/* The navs are mounted inside the Lenis subtree so `useLenis()`
          *  resolves and smooth-scroll handlers can target the inner
-         *  container. It uses `position: fixed`, so it stays pinned to the
-         *  viewport regardless of where it sits in the DOM. */}
+         *  container. They use `position: fixed`, so they stay pinned to the
+         *  viewport regardless of where they sit in the DOM. TopNav is md+,
+         *  MobileNav below that. */}
         <TopNav />
+        <MobileNav />
         {children}
       </ReactLenis>
     </div>

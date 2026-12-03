@@ -4,20 +4,19 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { InteractiveName } from "./InteractiveName";
 import { fadeUp, EASE_OUT_EXPO } from "@/lib/motion";
-import { introDone } from "@/lib/intro";
+import { introDone, useIntroRevealed } from "@/lib/intro";
+import { AGE } from "@/lib/data/profile";
 import { useState } from "react";
 
-// Hero element animations are gated to begin the moment the IntroAnimation's
-// squircle finishes expanding. Tweak this if intro timing changes.
-// Matches: FILL(1.4) + HOLD(0.2) + EXPAND(1.1) = 2.7s
-// (BAR_EXIT runs concurrently with EXPAND, so it doesn't add to the total)
-const INTRO_REVEAL = 2.7;
-
 export function Hero() {
-  // Only wait for the intro while it is playing: arriving from another page (even
-  // when this is the first visit to home, e.g. the site was opened on /life) the
-  // hero is shown at once.
-  const [baseDelay] = useState(() => (introDone() ? 0 : INTRO_REVEAL));
+  // Arriving from another page the intro is long gone: the hero is simply there.
+  // On a first load its entrance starts the moment the intro overlay opens (at
+  // once when the intro is skipped); the delays below count from that moment.
+  const [instant] = useState(introDone);
+  const revealed = useIntroRevealed();
+  const from = instant ? "show" : "hidden";
+  const to = instant || revealed ? "show" : "hidden";
+  const slide = (x: number) => (instant || revealed ? { opacity: 1, x: 0 } : { opacity: 0, x });
 
   return (
     <section
@@ -33,18 +32,18 @@ export function Hero() {
       <header className="relative z-10 flex md:hidden xl:flex items-center justify-between px-6 md:px-12 pt-6 md:pt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-soft">
         <motion.div
           variants={fadeUp}
-          initial={baseDelay === 0 ? "show" : "hidden"}
-          animate="show"
-          custom={baseDelay + 0.7}
+          initial={from}
+          animate={to}
+          custom={0.7}
         >
           shipwithjosh<span className="text-accent">.</span>com
         </motion.div>
 
         <motion.div
           variants={fadeUp}
-          initial={baseDelay === 0 ? "show" : "hidden"}
-          animate="show"
-          custom={baseDelay + 0.9}
+          initial={from}
+          animate={to}
+          custom={0.9}
           className="tabular hidden md:block"
         >
           chandigarh / ist
@@ -53,11 +52,11 @@ export function Hero() {
 
       {/* portrait. slides in from the LEFT, quick (after intro) */}
       <motion.div
-        initial={baseDelay === 0 ? { opacity: 1, x: 0 } : { opacity: 0, x: -320 }}
-        animate={{ opacity: 1, x: 0 }}
+        initial={instant ? { opacity: 1, x: 0 } : { opacity: 0, x: -320 }}
+        animate={slide(-320)}
         transition={{
           duration: 0.55,
-          delay: baseDelay,
+          delay: 0,
           ease: EASE_OUT_EXPO,
         }}
         className="pointer-events-none absolute right-0 bottom-0 z-[2] h-[55%] max-[450px]:h-[43%] w-full xl:right-[-15vw] xl:top-0 xl:bottom-auto xl:h-[101%] xl:w-[clamp(560px,64vw,1120px)] block"
@@ -80,11 +79,11 @@ export function Hero() {
 
         {/* Name slides in from the RIGHT, slow */}
         <motion.div
-          initial={baseDelay === 0 ? { opacity: 1, x: 0 } : { opacity: 0, x: 320 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={instant ? { opacity: 1, x: 0 } : { opacity: 0, x: 320 }}
+          animate={slide(320)}
           transition={{
             duration: 1.0,
-            delay: baseDelay + 0.15,
+            delay: 0.15,
             ease: EASE_OUT_EXPO,
           }}
         >
@@ -93,9 +92,9 @@ export function Hero() {
 
         <motion.p
           variants={fadeUp}
-          initial={baseDelay === 0 ? "show" : "hidden"}
-          animate="show"
-          custom={baseDelay + 0.6}
+          initial={from}
+          animate={to}
+          custom={0.6}
           className="mt-8 md:mt-10 max-w-2xl text-fg-soft text-lg md:text-xl leading-relaxed"
         >
           Builder out of Chandigarh. I ship fast and have taste.
@@ -105,9 +104,9 @@ export function Hero() {
 
         <motion.div
           variants={fadeUp}
-          initial={baseDelay === 0 ? "show" : "hidden"}
-          animate="show"
-          custom={baseDelay + 0.75}
+          initial={from}
+          animate={to}
+          custom={0.75}
           className="mt-10 flex flex-col gap-y-3 font-mono text-xs uppercase tracking-[0.2em] text-fg-soft"
         >
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -115,9 +114,10 @@ export function Hero() {
               <span className="text-muted">03</span>{" "}
               <span>startups shipped</span>
             </span>
-            <span className="text-line">/</span>
+            {/* only while both sit on one line */}
+            <span className="text-line hidden sm:inline">/</span>
             <span className="tabular">
-              <span className="text-muted">19</span>{" "}
+              <span className="text-muted">{AGE}</span>{" "}
               <span>years old</span>
             </span>
           </div>
@@ -127,9 +127,9 @@ export function Hero() {
       {/* scroll hint */}
       <motion.div
         variants={fadeUp}
-        initial={baseDelay === 0 ? "show" : "hidden"}
-        animate="show"
-        custom={baseDelay + 1.0}
+        initial={from}
+        animate={to}
+        custom={1.0}
         className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-3"
       >
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted">

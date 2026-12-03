@@ -1,0 +1,241 @@
+/*
+ * Layout for one Work chapter. Each chapter is a CSS container (the whole stage when
+ * pinned), so every size here reads the stage, not the window: cqw / cqh are 1% of the
+ * chapter's width / height. Poster type fills its column exactly:
+ *   font-size = min(column width / text width in em, a height cap)
+ * where the em widths come from components/home/work/fit.ts:
+ *   --name-em-1  the whole name on one line      --name-em  its longest line when split
+ *   --big-em     the big number
+ *
+ * Phone first (one column), a roomier single column from 740px (the stage is ~20px
+ * narrower than the window, so this is the 768px breakpoint where the nav pill appears),
+ * two columns from 960px.
+ */
+
+.chapter {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  color: var(--ink);
+}
+
+/* Reduced motion, short screens, no JavaScript: panels in normal flow. */
+.stacked {
+  position: relative;
+  inset: auto;
+  container-type: inline-size;
+  min-height: var(--stage-h, 100svh);
+  background: var(--bg);
+}
+
+.layout {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(12cqh, 1fr) auto auto;
+  grid-template-areas: "head" "media" "proof" "foot";
+  row-gap: 1.8cqh;
+  /* the bottom clears the phone nav pill when it slides back in */
+  padding: 7.2cqh 5.3cqw max(8.8cqh, 76px);
+}
+.stacked .layout {
+  height: auto;
+  min-height: inherit;
+  grid-template-rows: auto minmax(42cqw, 1fr) auto auto;
+  padding-top: 4.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.head { grid-area: head; min-width: 0; }
+.media { grid-area: media; position: relative; min-height: 0; margin-right: -5.3cqw; overflow: hidden; }
+.proof { grid-area: proof; min-width: 0; }
+.foot { grid-area: foot; min-width: 0; }
+/* a link that receives keyboard focus is shown at once, whatever the animation is doing */
+.foot:focus-within { opacity: 1 !important; transform: none !important; }
+
+/* ---------- the name: one line on phones and tablets, split from 960px ---------- */
+.name {
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+  font-size: min(calc(89cqw / var(--name-em-1)), 9.4cqh);
+  color: var(--display, var(--ink));
+  margin-left: -0.04em;
+}
+.stacked .name { font-size: min(calc(89cqw / var(--name-em-1)), 15cqw); }
+/* each line rises from its own mask; the padding keeps descenders (the g in Frags) whole */
+.nameLine { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.11em; margin-bottom: -0.05em; }
+.nameLine > * { display: block; }
+
+.big {
+  display: block;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+  white-space: nowrap;
+  font-size: min(calc(89cqw / var(--big-em)), 13cqh);
+  color: var(--display, var(--ink));
+  margin-left: -0.05em;
+}
+.stacked .big { font-size: min(calc(89cqw / var(--big-em)), 24cqw); }
+
+.tagline { font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; font-size: clamp(16px, 4.6cqw, 26px); margin-top: 1.6cqh; }
+.status { display: flex; align-items: baseline; gap: 0.55em; font-weight: 700; line-height: 1.35; font-size: clamp(12.5px, 3.5cqw, 15px); margin-top: 0.8cqh; }
+.dot { flex: none; width: 0.5em; height: 0.5em; border-radius: 999px; background: var(--accent); transform: translateY(-0.05em); }
+.caption { font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; font-size: clamp(14px, 3.9cqw, 20px); margin-top: 1.4cqh; max-width: 34em; }
+
+.split { margin-top: 1.8cqh; }
+.splitBar { display: flex; height: clamp(10px, 1.6cqh, 16px); }
+.splitBar > * { height: 100%; transform-origin: left; }
+.splitLabels { display: flex; margin-top: 0.9cqh; font-weight: 700; font-size: clamp(11px, 3cqw, 13.5px); }
+.splitLabels > * { white-space: nowrap; }
+/* the last label ends flush with the bar and, if it's wider than its slice, grows leftward */
+.splitLabels > :last-child { display: flex; justify-content: flex-end; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.5cqw; margin-top: 2.2cqh; }
+.factValue { display: block; font-weight: 500; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; font-size: clamp(17px, 5.2cqw, 30px); }
+.factLabel { display: block; font-weight: 600; line-height: 1.3; opacity: 0.72; margin-top: 0.7em; font-size: clamp(11px, 3cqw, 14px); }
+
+.role { font-weight: 600; line-height: 1.45; opacity: 0.78; font-size: clamp(12.5px, 3.4cqw, 14.5px); max-width: 40em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem; margin-top: 1.4cqh; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  border-radius: 999px;
+  padding: 0.95em 1.4em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: clamp(13.5px, 3.7cqw, 15px);
+  background: var(--display, var(--ink));
+  color: var(--bg);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta:hover { transform: translateY(-2px); }
+.long { display: none; }
+.short { display: inline; }
+.arrow { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.cta:hover .arrow { transform: translateX(4px); }
+.site {
+  font-weight: 700;
+  font-size: clamp(13.5px, 3.7cqw, 15px);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+/* in the chapter's own ink, never the site lime (which vanishes on these fields) */
+.cta:focus-visible, .site:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- product images: screens bleed off the stage edge; a photo sits on them as a print ---------- */
+.drift { position: absolute; inset: 0; }
+.shot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 122cqw;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+/* a shot whose whole frame is the evidence (the client's name and booking bar): never cropped */
+.whole { width: 100%; object-fit: contain; }
+.print {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 26cqw;
+  height: auto;
+  max-width: none;
+  border: clamp(4px, 1.2cqw, 6px) solid var(--ink);
+}
+.stacked .media { min-height: 42cqw; }
+
+.index { display: none; font-weight: 700; font-size: 13px; margin-bottom: 1.4rem; }
+.index span { opacity: 0.6; margin-left: 0.3em; }
+.stacked .index { display: block; }
+
+/* ---------- the stage nav: index, three names (wide) or three bars ---------- */
+.navButton { transition: opacity 0.3s; }
+.navButton:hover, .navButton:focus-visible { opacity: 1 !important; }
+.navButton:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.navCurrent { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+@container (min-width: 480px) {
+  .long { display: inline; }
+  .short { display: none; }
+  .print { width: 22cqw; }
+}
+
+/* short phones (iPhone SE): a little less type, so the buttons stay clear of the nav pill */
+@container (max-width: 739px) and (max-height: 700px) {
+  .layout { row-gap: 1.3cqh; padding-top: 6.6cqh; }
+  .name { font-size: min(calc(89cqw / var(--name-em-1)), 8.4cqh); }
+  .big { font-size: min(calc(89cqw / var(--big-em)), 11cqh); }
+  .tagline { margin-top: 1.2cqh; }
+  .facts { margin-top: 1.6cqh; }
+}
+
+/* ---------- tablet: one roomier column, clear of the floating nav pill ---------- */
+@container (min-width: 740px) {
+  .layout { padding: 13cqh 5cqw 5.5cqh; row-gap: 2.2cqh; }
+  .stacked .layout { padding-top: 8rem; }
+  .media { margin-right: -5cqw; }
+  .name { font-size: min(calc(80cqw / var(--name-em-1)), 11cqh); }
+  .stacked .name { font-size: min(calc(80cqw / var(--name-em-1)), 12cqw); }
+  .big { font-size: min(calc(80cqw / var(--big-em)), 15cqh); }
+  .stacked .big { font-size: min(calc(80cqw / var(--big-em)), 20cqw); }
+  .tagline { font-size: clamp(18px, 2.6cqw, 26px); }
+  .status { font-size: 15px; }
+  .caption { font-size: clamp(16px, 2.2cqw, 20px); }
+  .facts { column-gap: 3cqw; }
+  .factValue { font-size: clamp(22px, 3.4cqw, 30px); }
+  .factLabel, .splitLabels { font-size: clamp(12px, 1.7cqw, 14px); }
+  .role, .cta, .site { font-size: 15px; }
+  .shot { width: 104cqw; }
+  .whole { width: 100%; }
+  .print { width: 20cqw; }
+}
+
+/* ---------- desktop: a type column, and an image column that bleeds off the stage edge ---------- */
+@container (min-width: 960px) {
+  /* reading order: name → product → number → action */
+  .layout {
+    grid-template-columns: 44cqw minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "head media" "proof media" "proof foot";
+    column-gap: 4.4cqw;
+    row-gap: 2.6cqh;
+    padding: 12.5cqh 3.4cqw 4.6cqh;
+  }
+  .left .layout {
+    grid-template-columns: minmax(0, 1fr) 37cqw;
+    grid-template-areas: "media head" "media proof" "foot proof";
+  }
+  .stacked .layout { grid-template-rows: auto minmax(24cqw, 1fr) auto; }
+  .proof { align-self: end; }
+  .media { overflow: visible; margin-right: 0; margin-bottom: 0.6cqh; }
+  .nameLine { display: block; }
+  .name { font-size: min(calc(44cqw / var(--name-em)), var(--name-cap)); }
+  .left .name { font-size: min(calc(37cqw / var(--name-em)), var(--name-cap)); }
+  .stacked .name { font-size: min(calc(44cqw / var(--name-em)), 11cqw); }
+  .stacked.left .name { font-size: min(calc(37cqw / var(--name-em)), 11cqw); }
+  .big { font-size: min(calc(44cqw / var(--big-em)), 24.5cqh); }
+  .left .big { font-size: min(calc(37cqw / var(--big-em)), 24.5cqh); }
+  .stacked .big { font-size: min(calc(44cqw / var(--big-em)), 16cqw); }
+  .stacked.left .big { font-size: min(calc(37cqw / var(--big-em)), 16cqw); }
+  .tagline { font-size: clamp(19px, 1.75cqw, 26px); margin-top: 2.2cqh; }
+  .caption { font-size: clamp(16px, 1.4cqw, 20px); margin-top: 2cqh; }
+  .facts { column-gap: 2cqw; margin-top: 4cqh; }
+  .factValue { font-size: clamp(22px, 2.1cqw, 30px); }
+  .factLabel, .splitLabels { font-size: clamp(12px, 1cqw, 14px); }
+  .actions { margin-top: 1.8cqh; }
+  .shot { width: 82cqw; }
+  .left .shot { left: auto; right: 0; width: 71cqw; object-position: right top; }
+  .whole, .left .whole { width: 100%; }
+  .print { left: auto; right: -2.5cqw; bottom: 1cqh; width: 19cqw; }
+  .stacked .media { min-height: 24cqw; }
+}

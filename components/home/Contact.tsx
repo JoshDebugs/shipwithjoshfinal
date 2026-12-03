@@ -99,7 +99,7 @@ export function Contact() {
           custom={0}
           className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted"
         >
-          // 06 ── say hi
+          // 05 ── say hi
         </motion.div>
 
         <motion.h2
@@ -156,11 +156,12 @@ export function Contact() {
           />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="min-w-0 flex-1">
+            <div className="@container min-w-0 flex-1">
               <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted mb-3 font-bold">
                 // primary channel · gmail
               </div>
-              <div className="text-[clamp(1.5rem,5.5vw,4.5rem)] font-bold tracking-[-0.025em] leading-[1.05] break-all md:break-normal">
+              {/* md+: sized to its own column (the address is ~13.9em wide), so it never runs under the logo */}
+              <div className="text-[clamp(1.5rem,5.5vw,4.5rem)] md:text-[clamp(1.25rem,7cqw,4.5rem)] font-bold tracking-[-0.025em] leading-[1.05] break-all md:break-normal">
                 <span className="text-fg">workaddressjosh</span>
                 <span className="text-muted">@</span>
                 <span className="text-fg-soft">gmail.com</span>

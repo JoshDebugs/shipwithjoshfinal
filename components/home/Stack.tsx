@@ -14,49 +14,39 @@ import {
   SiRedis,
   SiSupabase,
   SiVercel,
-  SiOpenai,
   SiAnthropic,
   SiFramer,
   SiGreensock,
   SiThreedotjs,
-  SiClerk,
-  SiResend,
-  SiStripe,
-  SiRailway,
-  SiDocker,
-  SiSentry,
 } from "react-icons/si";
-import {
-  FiDatabase,
-  FiCpu,
-  FiLayers,
-  FiTerminal,
-  FiMove,
-  FiShield,
-  FiZap,
-} from "react-icons/fi";
+import { FiDatabase, FiCpu, FiLayers, FiTerminal, FiMove } from "react-icons/fi";
 
 type Freq = "daily" | "often" | "exploring";
 
-type Tool = {
+/** A tool (icon, how often it's used) or a trait (just a name and one line). */
+type Item = {
   name: string;
-  freq: Freq;
   reason: string;
-  Icon: IconType;
+  freq?: Freq;
+  Icon?: IconType;
   color?: string;
 };
 
 type Category = {
   key: string;
   caption: string;
-  tools: Tool[];
+  kind: "tools" | "traits";
+  items: Item[];
+  /** Spans the whole last row and lays its items out in columns. Keep it last. */
+  wide?: boolean;
 };
 
 const stack: Category[] = [
   {
     key: "core",
     caption: "the build spine. opinionated, boring, fast.",
-    tools: [
+    kind: "tools",
+    items: [
       {
         name: "Next.js",
         freq: "daily",
@@ -97,7 +87,8 @@ const stack: Category[] = [
   {
     key: "data",
     caption: "the data layer. boringly reliable.",
-    tools: [
+    kind: "tools",
+    items: [
       {
         name: "PostgreSQL",
         freq: "daily",
@@ -138,7 +129,8 @@ const stack: Category[] = [
   {
     key: "ai",
     caption: "AI as infrastructure, not feature.",
-    tools: [
+    kind: "tools",
+    items: [
       {
         name: "Agent workflows",
         freq: "daily",
@@ -179,7 +171,8 @@ const stack: Category[] = [
   {
     key: "motion",
     caption: "where it stops feeling like a website.",
-    tools: [
+    kind: "tools",
+    items: [
       {
         name: "Framer Motion",
         freq: "daily",
@@ -211,89 +204,47 @@ const stack: Category[] = [
     ],
   },
   {
-    key: "auth + comms",
-    caption: "production infra. no boilerplate tax.",
-    tools: [
-      {
-        name: "Clerk",
-        freq: "often",
-        reason: "fastest auth to production.",
-        Icon: SiClerk,
-        color: "#6C47FF",
-      },
-      {
-        name: "Better Auth",
-        freq: "exploring",
-        reason: "for self-hosted depth.",
-        Icon: FiShield,
-        color: "#ffffff",
-      },
-      {
-        name: "Resend",
-        freq: "often",
-        reason: "transactional email that ships.",
-        Icon: SiResend,
-        color: "#ffffff",
-      },
-      {
-        name: "Stripe",
-        freq: "often",
-        reason: "payments. obviously.",
-        Icon: SiStripe,
-        color: "#635BFF",
-      },
+    key: "thinking",
+    caption: "how problems get taken apart.",
+    kind: "traits",
+    items: [
+      { name: "Critical thinking", reason: "question the brief before building it." },
+      { name: "First principles", reason: "strip it to what's true, rebuild from there." },
+      { name: "Systems thinking", reason: "map what a change touches before making it." },
+      { name: "Product sense", reason: "what users do beats what they say." },
+      { name: "Prioritization", reason: "the 20% that moves 80%, first." },
     ],
   },
   {
-    key: "ops",
-    caption: "shipping, observing, sleeping at night.",
-    tools: [
-      {
-        name: "Vercel",
-        freq: "daily",
-        reason: "default deploy. zero-config edge.",
-        Icon: SiVercel,
-        color: "#ffffff",
-      },
-      {
-        name: "Railway",
-        freq: "often",
-        reason: "when it needs a real server.",
-        Icon: SiRailway,
-        color: "#ffffff",
-      },
-      {
-        name: "Docker",
-        freq: "often",
-        reason: "containers where it earns its weight.",
-        Icon: SiDocker,
-        color: "#2496ED",
-      },
-      {
-        name: "Trigger.dev",
-        freq: "exploring",
-        reason: "background jobs + AI workflows.",
-        Icon: FiZap,
-        color: "#ffffff",
-      },
-      {
-        name: "Sentry",
-        freq: "often",
-        reason: "errors before users find them.",
-        Icon: SiSentry,
-        color: "#E03E2F",
-      },
+    key: "design",
+    caption: "taste, with the theory to back it.",
+    kind: "traits",
+    items: [
+      { name: "Design theory", reason: "hierarchy, contrast, rhythm. taste with reasons." },
+      { name: "Typography", reason: "type sets the tone before a word is read." },
+      { name: "Color", reason: "palettes picked with intent, not vibes." },
+      { name: "Layout + grids", reason: "white space and alignment that hold up." },
+      { name: "Motion design", reason: "easing and timing that feel physical." },
+    ],
+  },
+  {
+    key: "character",
+    caption: "the parts that don't show up in a repo.",
+    kind: "traits",
+    wide: true,
+    items: [
+      { name: "Ownership", reason: "owned Frags n Flavs' storefront, product design and socials." },
+      { name: "Speed", reason: "LazyBull's v1 shipped in 2 days, as a team of three." },
+      { name: "Curiosity", reason: "too many obsessions. some turn into products." },
+      { name: "Taste", reason: "picky about details. and about roles." },
+      { name: "Resilience", reason: "a few spectacular failures. still building." },
+      { name: "Self-taught", reason: "learning in public. the roadmap is on this site." },
     ],
   },
 ];
 
-const totalTools = stack.reduce((acc, c) => acc + c.tools.length, 0);
-
-const freqIconColor: Record<Freq, string> = {
-  daily: "text-accent opacity-100",
-  often: "text-fg-soft opacity-100",
-  exploring: "text-accent/50 opacity-100",
-};
+const count = (kind: Category["kind"]) =>
+  stack.filter((c) => c.kind === kind).reduce((n, c) => n + c.items.length, 0);
 
 const freqLabel: Record<Freq, string> = {
   daily: "text-fg",
@@ -314,7 +265,7 @@ export function Stack() {
           custom={0}
           className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted"
         >
-          // 04 ── the stack
+          03 ── the stack
         </motion.div>
 
         <motion.h2
@@ -343,7 +294,7 @@ export function Stack() {
           <span className="text-fg">
             getting products in front of users
           </span>
-          . Every tool here earned its slot.
+          . Every tool here earned its slot. So did the habits.
         </motion.p>
       </div>
 
@@ -370,8 +321,7 @@ export function Stack() {
             exploring
           </span>
           <span className="ml-auto text-muted tabular">
-            {totalTools.toString().padStart(2, "0")} tools / {stack.length}{" "}
-            categories / 0 fluff
+            {count("tools")} tools · {count("traits")} traits · 0 fluff
           </span>
         </div>
       </motion.div>
@@ -403,16 +353,18 @@ export function Stack() {
               }}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative rounded-lg border border-line bg-bg-soft/40 p-5 md:p-6 transition-colors duration-300 hover:border-accent/40 hover:bg-bg-soft/60 max-[550px]:w-[85vw] max-[350px]:w-[92vw] max-[550px]:flex-none max-[550px]:snap-center max-[550px]:shrink-0"
+              className={`group relative rounded-lg border border-line bg-bg-soft/40 p-5 md:p-6 transition-colors duration-300 hover:border-accent/40 hover:bg-bg-soft/60 max-[550px]:w-[85vw] max-[350px]:w-[92vw] max-[550px]:flex-none max-[550px]:snap-center max-[550px]:shrink-0 ${
+                cat.wide ? "md:col-span-2 lg:col-span-3" : ""
+              }`}
               data-cursor="hover"
             >
               {/* Header */}
               <div className="flex items-baseline justify-between mb-1.5">
                 <div className="font-mono text-xs uppercase tracking-[0.25em] text-fg">
-                  // {cat.key}
+                  {cat.key}
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted tabular">
-                  {cat.tools.length.toString().padStart(2, "0")} ─ tools
+                  {cat.items.length.toString().padStart(2, "0")} ─ {cat.kind}
                 </div>
               </div>
 
@@ -421,41 +373,50 @@ export function Stack() {
                 {cat.caption}
               </p>
 
-              {/* Tools list */}
-              <ul className="space-y-3">
-                {cat.tools.map((tool) => (
+              {/* Items */}
+              <ul
+                className={
+                  cat.wide
+                    ? "grid gap-x-8 gap-y-3 md:grid-cols-2 lg:grid-cols-3"
+                    : "space-y-3"
+                }
+              >
+                {cat.items.map((item) => (
                   <li
-                    key={tool.name}
+                    key={item.name}
                     className="group/tool flex items-start justify-between gap-3 -mx-2 px-2 py-1 rounded-md transition-colors duration-200 hover:bg-bg-soft/60"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="mt-[3px] flex-none">
-                        <tool.Icon
-                          className={`h-[15px] w-[15px] transition-colors duration-300 ${
-                            tool.freq === "daily"
-                              ? "group-hover/tool:animate-pulse"
-                              : ""
-                          }`}
-                          style={{ color: tool.color }}
-                        />
-                      </div>
+                      {item.Icon && (
+                        <div className="mt-[3px] flex-none">
+                          <item.Icon
+                            className={`h-[15px] w-[15px] transition-colors duration-300 ${
+                              item.freq === "daily"
+                                ? "group-hover/tool:animate-pulse"
+                                : ""
+                            }`}
+                            style={{ color: item.color }}
+                          />
+                        </div>
+                      )}
                       <div className="min-w-0">
                         <div className="text-[15px] font-medium text-fg leading-snug group-hover/tool:text-accent transition-colors duration-300">
-                          {tool.name}
+                          {item.name}
                         </div>
                         <div className="mt-1 font-mono text-[10.5px] text-muted leading-snug group-hover/tool:text-fg-soft transition-colors duration-300">
-                          <span className="text-line group-hover/tool:text-accent/50 transition-colors duration-300">// </span>
-                          {tool.reason}
+                          {item.reason}
                         </div>
                       </div>
                     </div>
-                    <span
-                      className={`mt-1 flex-none font-mono text-[10px] uppercase tracking-[0.18em] ${
-                        freqLabel[tool.freq]
-                      }`}
-                    >
-                      {tool.freq}
-                    </span>
+                    {item.freq && (
+                      <span
+                        className={`mt-1 flex-none font-mono text-[10px] uppercase tracking-[0.18em] ${
+                          freqLabel[item.freq]
+                        }`}
+                      >
+                        {item.freq}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

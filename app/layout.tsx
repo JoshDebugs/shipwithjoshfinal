@@ -8,6 +8,7 @@ import { ConsoleSignature } from "@/components/layout/ConsoleSignature";
 import { SwipeNavigation } from "@/components/layout/SwipeNavigation";
 
 import { IntroAnimation } from "@/components/layout/IntroAnimation";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,15 +17,9 @@ export const metadata: Metadata = {
     template: "%s · shipwithjosh.com",
   },
   description:
-    "Builder out of Chandigarh. Three startups shipped, two paying, one for sale.",
-  // Vercel sets VERCEL_PROJECT_PRODUCTION_URL to the production domain when
-  // a custom domain is attached. Falls back to the *.vercel.app deployment URL.
-  // When shipwithjosh.com is wired to Vercel, this auto-resolves to it.
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://shipwithjosh.vercel.app",
-  ),
+    "Builder out of Chandigarh. Three startups: two co-founded, one solo. One still building.",
+  // the production domain once one is attached on Vercel (see lib/site.ts)
+  metadataBase: new URL(SITE_URL),
   keywords: [
     "Joshmann Singh",
     "shipwithjosh",

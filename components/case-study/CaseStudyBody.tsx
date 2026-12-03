@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects, type Project } from "@/lib/data/projects";
+import { Section } from "./Section";
 
 /**
  * The case-study body rendered by `app/work/[slug]/page.tsx`: problem,
@@ -22,6 +23,27 @@ const statusText: Record<Project["status"], string> = {
   live: "text-fg",
   shipped: "text-muted",
 };
+
+const resultCols: Record<number, string> = {
+  1: "md:grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
+};
+
+/** A dash-marked list, the same as "what i built". Muted for "what went wrong". */
+function Dashes({ items, tone = "accent" }: { items: string[]; tone?: "accent" | "muted" }) {
+  return (
+    <ul className="space-y-3 max-w-3xl">
+      {items.map((item) => (
+        <li key={item} className="flex gap-4 text-base md:text-lg text-fg-soft leading-relaxed">
+          <span className={`mt-3 h-px w-4 flex-none ${tone === "accent" ? "bg-accent" : "bg-fg-soft"}`} />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function CaseStudyBody({ project }: { project: Project }) {
   const cs = project.caseStudy;
@@ -122,7 +144,8 @@ export function CaseStudyBody({ project }: { project: Project }) {
             { label: "status", value: project.statusLabel },
             {
               label: "headline metric",
-              value: project.metrics[0]?.value ?? ".",
+              // the number with what it counts ("2 days to build", not a bare "2")
+              value: project.metrics[0] ? `${project.metrics[0].value} ${project.metrics[0].label}` : ".",
             },
           ].map((m) => (
             <div
@@ -146,13 +169,63 @@ export function CaseStudyBody({ project }: { project: Project }) {
         </p>
       </Section>
 
-      <Section eyebrow="// approach">
+      {cs.users && cs.users.length > 0 && (
+        <Section eyebrow="// who it's for">
+          <ul className="grid gap-3 md:grid-cols-3">
+            {cs.users.map((u, i) => (
+              <li key={u.who} className="rounded-lg border border-line bg-bg-soft/40 p-5 md:p-6">
+                <div className="font-mono text-xs tracking-[0.2em] text-muted tabular">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <h3 className="mt-3 text-lg md:text-xl font-medium text-fg tracking-[-0.02em]">{u.who}</h3>
+                <p className="mt-2 text-base text-fg-soft leading-relaxed">{u.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {cs.evidence && (
+        <Section eyebrow="// evidence">
+          <p className="text-lg md:text-xl text-fg leading-relaxed max-w-3xl">{cs.evidence.summary}</p>
+          <div className="mt-8">
+            <Dashes items={cs.evidence.findings} />
+          </div>
+        </Section>
+      )}
+
+      {cs.options && cs.options.length > 0 && (
+        <Section eyebrow="// options considered">
+          <ul className="grid gap-3 md:grid-cols-2">
+            {cs.options.map((o) => (
+              <li
+                key={o.option}
+                className={`rounded-lg border p-5 md:p-6 ${
+                  o.chosen ? "border-accent/60 bg-accent/5" : "border-line bg-bg-soft/40"
+                }`}
+              >
+                <div
+                  className={`font-mono text-[10px] uppercase tracking-[0.22em] ${
+                    o.chosen ? "text-accent" : "text-muted"
+                  }`}
+                >
+                  {o.chosen ? "chosen" : "rejected"}
+                </div>
+                <h3 className="mt-3 text-lg md:text-xl font-medium text-fg tracking-[-0.02em]">{o.option}</h3>
+                <p className="mt-2 text-base text-fg-soft leading-relaxed">{o.verdict}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section eyebrow={cs.options ? "// the decision" : "// approach"}>
         <p className="text-lg md:text-xl text-fg leading-relaxed max-w-3xl">
           {cs.approach}
         </p>
       </Section>
 
-      <Section eyebrow="// what i built">
+      <Section eyebrow={cs.team ? "// what we built" : "// what i built"}>
         <ul className="space-y-3 max-w-3xl">
           {cs.whatIBuilt.map((item) => (
             <li
@@ -218,6 +291,86 @@ export function CaseStudyBody({ project }: { project: Project }) {
           </div>
         )}
       </Section>
+
+      {cs.team && cs.team.length > 0 && (
+        <Section eyebrow="// the team">
+          <ul className="divide-y divide-line border-y border-line max-w-3xl">
+            {cs.team.map((t) => (
+              <li key={t.role} className="flex flex-col gap-1 py-4 md:flex-row md:items-baseline md:gap-8">
+                <span
+                  className={`w-40 flex-none font-mono text-[11px] uppercase tracking-[0.2em] ${
+                    t.me ? "text-accent" : "text-muted"
+                  }`}
+                >
+                  {t.role}
+                </span>
+                <span className="text-base md:text-lg text-fg-soft leading-relaxed">{t.owns}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {cs.timeline && cs.timeline.length > 0 && (
+        <Section eyebrow="// timeline">
+          <ol className="relative max-w-3xl border-l border-line pl-6 space-y-6">
+            {cs.timeline.map((t) => (
+              <li key={t.when} className="relative">
+                <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-accent" aria-hidden />
+                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{t.when}</div>
+                <p className="mt-1 text-base md:text-lg text-fg leading-relaxed">{t.what}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
+      {cs.results && cs.results.length > 0 && (
+        <Section eyebrow="// results">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${resultCols[Math.min(cs.results.length, 4)]}`}>
+            {cs.results.map((r) => (
+              <div key={r.label} className="rounded-md border border-line bg-bg-soft/40 px-5 py-6">
+                <div className="text-3xl md:text-4xl font-medium tracking-[-0.03em] text-fg">{r.value}</div>
+                <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted leading-relaxed">
+                  {r.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {cs.measure && (
+        <Section eyebrow="// how we'll measure it">
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">north-star metric</div>
+          <p className="mt-3 text-2xl md:text-4xl font-medium tracking-[-0.03em] text-fg leading-tight max-w-3xl">
+            {cs.measure.northStar}
+          </p>
+          {cs.measure.definition && (
+            <p className="mt-4 text-base md:text-lg text-fg-soft leading-relaxed max-w-3xl">{cs.measure.definition}</p>
+          )}
+          <div className="mt-10 grid gap-3 sm:grid-cols-2">
+            {cs.measure.signals.map((s) => (
+              <div key={s.name} className="rounded-lg border border-line bg-bg-soft/40 p-5 md:p-6">
+                <h3 className="text-lg font-medium text-fg tracking-[-0.02em]">{s.name}</h3>
+                <p className="mt-2 text-base text-fg-soft leading-relaxed">{s.detail}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {cs.wentWrong && cs.wentWrong.length > 0 && (
+        <Section eyebrow="// what went wrong">
+          <Dashes items={cs.wentWrong} tone="muted" />
+        </Section>
+      )}
+
+      {cs.next && cs.next.length > 0 && (
+        <Section eyebrow="// what's next">
+          <Dashes items={cs.next} />
+        </Section>
+      )}
 
       <Section eyebrow="// stack">
         <div className="flex flex-wrap gap-2">
@@ -382,22 +535,5 @@ export function CaseStudyBody({ project }: { project: Project }) {
         </Link>
       </section>
     </>
-  );
-}
-
-function Section({
-  eyebrow,
-  children,
-}: {
-  eyebrow: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="px-6 md:px-12 py-12 md:py-20 border-t border-line">
-      <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted mb-8 md:mb-10 reveal">
-        {eyebrow}
-      </div>
-      <div className="reveal">{children}</div>
-    </section>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
+import { markIntroRevealed } from "@/lib/intro";
 
 // Timeline (ms)
 const FILL_MS = 1400;
@@ -18,6 +19,28 @@ const FADE_MS = 280;
 const EXPAND_EASE = [0.22, 0.61, 0.36, 1] as const;
 
 type Phase = "loading" | "expanding" | "done";
+
+/** Plays once per tab session: a refresh or another visit in the same session goes straight in. */
+const SEEN_KEY = "intro-seen";
+
+/** Decided once per page load (dev StrictMode mounts effects twice; both must agree). */
+let skipDecision: boolean | null = null;
+
+/** Reduced motion never gets the intro; nor does anyone who has already seen it this session. */
+function skipIntro() {
+  if (skipDecision !== null) return skipDecision;
+  skipDecision = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try {
+    if (sessionStorage.getItem(SEEN_KEY) === "1") skipDecision = true;
+    else sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    // storage blocked: decide on reduced motion alone
+  }
+  return skipDecision;
+}
+
+/** Any of these while the intro plays skips straight to the site. */
+const SKIP_EVENTS = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
 
 export function IntroAnimation() {
   const [phase, setPhase] = useState<Phase>("loading");
@@ -43,11 +66,22 @@ export function IntroAnimation() {
   // during the flash before React hydrates + the overlay mounts.
   useEffect(() => {
     if (phase === "done") {
+      markIntroRevealed();
       document.documentElement.classList.add("intro-done");
     }
   }, [phase]);
 
+  // Skipping: tap, key, wheel or touch while it plays.
   useEffect(() => {
+    if (!mounted || phase === "done") return;
+    const skip = () => setPhase("done");
+    const opts = { capture: true, passive: true } as const;
+    SKIP_EVENTS.forEach((e) => window.addEventListener(e, skip, opts));
+    return () => SKIP_EVENTS.forEach((e) => window.removeEventListener(e, skip, opts));
+  }, [mounted, phase]);
+
+  useEffect(() => {
+    if (skipIntro()) setPhase("done");
     setMounted(true);
     const update = () => {
       setVw(window.innerWidth);
@@ -84,17 +118,21 @@ export function IntroAnimation() {
 
   useEffect(() => {
     if (!mounted) return;
+    // never step a skipped intro back into a phase
     const t1 = window.setTimeout(
-      () => setPhase("expanding"),
+      () => setPhase((p) => (p === "loading" ? "expanding" : p)),
       FILL_MS + HOLD_MS,
     );
-    const t2 = window.setTimeout(
+    // the squircle has opened onto the site: entrances staged for the reveal start now
+    const t2 = window.setTimeout(markIntroRevealed, FILL_MS + HOLD_MS + EXPAND_MS);
+    const t3 = window.setTimeout(
       () => setPhase("done"),
       FILL_MS + HOLD_MS + EXPAND_MS + FADE_MS,
     );
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(t3);
     };
   }, [mounted]);
 

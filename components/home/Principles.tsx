@@ -52,7 +52,7 @@ export function Principles() {
               custom={0}
               className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted"
             >
-              // 03 ── the operating system
+              // 02 ── the operating system
             </motion.div>
 
             <motion.h2

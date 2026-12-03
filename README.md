@@ -21,6 +21,8 @@ npm run dev        # http://localhost:3000
 npm run build      # production build
 npm start          # serve the production build
 npm run typecheck  # tsc --noEmit
+npm run covers     # redraw the Lab card covers (needs Google Chrome and cwebp)
+npm run shots      # re-capture the live-site shots in the Work section (same needs)
 ```
 
 ## Routes
@@ -29,6 +31,7 @@ npm run typecheck  # tsc --noEmit
 | --- | --- |
 | `/` | Home: hero, work, principles, stack, lab, contact |
 | `/work/[slug]` | Case studies |
+| `/lab/[id]` | Lab project pages: what it is, the problem, who it's for, how it works, the code |
 | `/now` | What I'm doing now, updated monthly |
 | `/roadmap` | Study roadmap as an interactive mind map |
 | `/life` | The life film: a hero, then twelve worlds joined by portal dives |
@@ -41,23 +44,29 @@ app/                    routes (App Router), root layout, page transition, API
 components/
   layout/               app shell: frame, top nav, intro, cursor, swipe navigation
   home/                 home page sections
+    work/               the Work takeover: stage, chapters, wipes, rolling numbers
   case-study/           case-study body
+  lab/                  Lab project page body
   roadmap/              roadmap mind map
-  ui/                   shared primitives (ScrollReveal, Magnetic, Marquee)
+  ui/                   shared primitives (ScrollReveal, Magnetic)
   life/                 /life
     multiverse/         the film: stage, portals, runtime, HUD, dev labs
     worlds/             one folder per world (meta, World, Static, scene code)
 lib/
-  data/                 site content: projects, lab builds, roadmap
+  data/                 site content: projects, lab builds, roadmap, profile facts
+  hooks/                shared hooks (prefers-reduced-motion)
   motion.ts             shared animation presets
-  intro.ts              intro overlay state
-public/assets/          images
-docs/                   design notes for /life
+  intro.ts              intro overlay state (reveal signal for entrances)
+  site.ts               canonical site URL (metadata, sitemap, robots)
+public/assets/          images (Lab covers in lab/, Work section shots in work/)
+scripts/lab-covers/     Lab card cover art and its renderer
+scripts/work-shots/     captures the live sites shown in the Work section
+docs/                   design notes (/life, the Work section spec, the PM plan)
 ```
 
 ## Editing content
 
-- Projects and case studies: `lib/data/projects.ts`
-- Lab builds: `lib/data/ai-projects.ts`
+- Projects and case studies: `lib/data/projects.ts`. Each project's `showcase` is its chapter in the home page Work section (colours, the big number, facts, images). Everything there is shown at poster size, so keep it true and in step with the case study.
+- Lab builds: `lib/data/ai-projects.ts` for the cards, `lib/data/lab-details.ts` for each project page. Each cover is drawn in `scripts/lab-covers/covers.mjs`: add one under the project's id, then run `npm run covers -- <id>`.
 - Roadmap: `lib/data/roadmap.ts` (progress in `roadmap-status.json`, saved from the roadmap page in development)
 - Now page: `app/now/page.tsx`

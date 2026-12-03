@@ -1,149 +1,103 @@
-// ─────────────────────────────────────────────────────────────
-// AI BUILDS — placeholder data.
-// Replace each entry below with your real A-tier AI projects.
-// Required: name, description, stack, status. Optional: image, href.
-// Status values: "shipped" | "wip" | "archived" | "open-source"
-// ─────────────────────────────────────────────────────────────
+// Lab: side projects on the home page, strongest first. Card numbers follow this order.
+//
+// Every card opens its project page, /lab/[id], whose long-form content lives in
+// lib/data/lab-details.ts. Status needs proof: "shipped" means a live link in `href`,
+// "open-source" means the repo link (shown on the project page).
+// `image` is the 16:10 cover (2400×1500) in public/assets/lab/, drawn by `npm run covers`.
 
 export type LabStatus = "shipped" | "wip" | "archived" | "open-source";
 
+export const labStatusLabel: Record<LabStatus, string> = {
+  shipped: "shipped",
+  wip: "wip",
+  archived: "archived",
+  "open-source": "open source",
+};
+
 export type LabProject = {
   id: string;
-  index: string;
   name: string;
-  description: string;
+  /** One short line, shown in bold on the card. Keep it under ~28 characters so it stays on one line. */
+  tagline: string;
   stack: string[];
   status: LabStatus;
   image?: string;
   href?: string;
 };
 
+const repo = (name: string) => `https://github.com/JoshDebugs/${name}`;
+
 export const labProjects: LabProject[] = [
   {
-    id: "lab-01",
-    index: "01",
-    name: "Trading Co-pilot",
-    description:
-      "AI overlay that watches charts, flags broken setups, drafts confidence-scored bets.",
-    stack: ["Next.js", "Anthropic", "Charts", "Tool use"],
-    status: "wip",
-  },
-  {
-    id: "lab-02",
-    index: "02",
-    name: "Git CLI Agent",
-    description:
-      "Local CLI that drafts commit messages from your staged diff. No more `wip fix`.",
-    stack: ["TypeScript", "Anthropic SDK", "Bun"],
+    id: "startup-brain",
+    name: "Startup Brain",
+    tagline: "Finds SaaS seats nobody uses",
+    stack: ["Python", "LangGraph", "Chroma", "FastAPI"],
     status: "open-source",
+    image: "/assets/lab/startup-brain-cover.webp",
+    href: repo("startup-brain"),
   },
   {
-    id: "lab-03",
-    index: "03",
-    name: "Thread Forge",
-    description:
-      "Paste a blog post in, get a tight Twitter thread out. Stream as it generates.",
-    stack: ["Next.js", "Vercel AI SDK", "Streaming"],
-    status: "shipped",
-  },
-  {
-    id: "lab-04",
-    index: "04",
-    name: "Inbox Triage",
-    description:
-      "Gmail agent that ranks importance, drafts replies, surfaces what to actually open.",
-    stack: ["Vercel AI SDK", "Gmail API", "OAuth"],
-    status: "wip",
-  },
-  {
-    id: "lab-05",
-    index: "05",
-    name: "Strategy Backtester",
-    description:
-      "Type a strategy in plain English, get a backtest run on historical data.",
-    stack: ["Python", "FastAPI", "OpenAI"],
-    status: "archived",
-  },
-  {
-    id: "lab-06",
-    index: "06",
-    name: "Architecture Sketcher",
-    description:
-      "Describe a system, get a mermaid diagram. Iterate by chatting at the diagram.",
-    stack: ["Next.js", "Anthropic", "Mermaid"],
-    status: "shipped",
-  },
-  {
-    id: "lab-07",
-    index: "07",
-    name: "Voice Journal",
-    description:
-      "Speak into the void; AI structures it into searchable second-brain entries.",
-    stack: ["Whisper", "Claude", "Supabase"],
-    status: "wip",
-  },
-  {
-    id: "lab-08",
-    index: "08",
-    name: "Support Agent",
-    description:
-      "Drop your docs, get a support agent that answers in your brand voice. RAG-backed.",
-    stack: ["RAG", "Pinecone", "Anthropic"],
-    status: "shipped",
-  },
-  {
-    id: "lab-09",
-    index: "09",
-    name: "Prompt Workshop",
-    description:
-      "Prompt versioning + A/B testing for product teams. Diff outputs side-by-side.",
-    stack: ["Next.js", "Postgres", "Vercel AI SDK"],
+    id: "voice-copilot",
+    name: "Voice Copilot",
+    tagline: "Tells you what to say next",
+    stack: ["Kotlin", "Jetpack Compose", "Deepgram", "Gemini"],
     status: "open-source",
-  },
-];
-
-export type SmallLabProject = {
-  id: string;
-  name: string;
-  description: string;
-  status: LabStatus;
-};
-
-export const smallLabProjects: SmallLabProject[] = [
-  {
-    id: "small-01",
-    name: "Terminal GPT",
-    description: "Tiny rust binary for ChatGPT in the CLI.",
-    status: "shipped",
+    image: "/assets/lab/voice-copilot-cover.webp",
+    href: repo("voice-copilot"),
   },
   {
-    id: "small-02",
-    name: "AI Commit hooks",
-    description: "Auto-lints and generates commit summaries.",
+    id: "crashlab",
+    name: "CrashLab",
+    tagline: "Do crash games play fair?",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Next.js"],
     status: "open-source",
+    image: "/assets/lab/crashlab-cover.webp",
+    href: repo("crashlab"),
   },
   {
-    id: "small-03",
-    name: "JSON Parser",
-    description: "LLM-based unstructured text to JSON parser.",
-    status: "shipped",
+    id: "northstar",
+    name: "NorthStar",
+    tagline: "Your whole life, one brain",
+    stack: ["Next.js", "Claude", "Zod"],
+    status: "open-source",
+    image: "/assets/lab/northstar-cover.webp",
+    href: repo("northstar"),
   },
   {
-    id: "small-04",
-    name: "Image Tagger",
-    description: "Drop a folder of images, get semantic tags.",
-    status: "wip",
+    id: "trueframe",
+    name: "Trueframe",
+    tagline: "AI headshots that look like you",
+    stack: ["Next.js", "Replicate", "Stripe", "Prisma"],
+    status: "open-source",
+    image: "/assets/lab/trueframe-cover.webp",
+    href: repo("trueframe"),
   },
   {
-    id: "small-05",
-    name: "Vector Search API",
-    description: "Microservice for quick embedding indexing.",
-    status: "archived",
+    id: "memo",
+    name: "Memo",
+    tagline: "Your day, told as a story",
+    stack: ["Swift", "SwiftUI", "Firebase", "OpenRouter"],
+    status: "open-source",
+    image: "/assets/lab/memo-cover.webp",
+    href: repo("memo"),
   },
   {
-    id: "small-06",
-    name: "DocuChat",
-    description: "Simple single-file PDF question answering.",
-    status: "shipped",
+    id: "algoforge",
+    name: "AlgoForge",
+    tagline: "LeetCode 1600 in 30 days",
+    stack: ["Next.js", "Monaco", "React Flow", "Zustand"],
+    status: "open-source",
+    image: "/assets/lab/algoforge-cover.webp",
+    href: repo("algoforge"),
+  },
+  {
+    id: "after-hours",
+    name: "After Hours",
+    tagline: "Parties and meetups, one feed",
+    stack: ["Python", "FastAPI", "Claude", "SQLite"],
+    status: "open-source",
+    image: "/assets/lab/after-hours-cover.webp",
+    href: repo("after-hours"),
   },
 ];

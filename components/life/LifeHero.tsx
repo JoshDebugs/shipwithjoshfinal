@@ -1,21 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useMotionValue, useTransform, MotionValue } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { introDone } from "@/lib/intro";
+import { useIntroRevealed } from "@/lib/intro";
+import { AGE } from "@/lib/data/profile";
 import { GistBloom } from "./GistBloom";
 
 /**
- * Entrance timing. A first visit opens under the site's intro overlay (~2.7 s), so the
- * entrance is staged to land as it opens. Arriving from another page there is no
- * overlay: the same entrance plays at once, compressed, instead of a bare grid for
- * 1.2 s while it waits.
+ * Entrance timing, counted from the moment the page is on screen: when the
+ * site's intro overlay opens on a first visit, at once when it is skipped or
+ * when arriving from another page.
  */
-const ENTRANCE = {
-  intro: { meta: 0.5, stagger: 0.15, title: 1.2, titleStep: 0, titleSpring: { stiffness: 70, damping: 20 }, shape: 0.8, shapeStep: 0.2, shapeIn: 2 },
-  arrive: { meta: 0.05, stagger: 0.08, title: 0, titleStep: 0.04, titleSpring: { stiffness: 150, damping: 24 }, shape: 0.05, shapeStep: 0.05, shapeIn: 0.8 },
-};
+const ENTRANCE = { meta: 0.05, stagger: 0.08, title: 0, titleStep: 0.04, titleSpring: { stiffness: 150, damping: 24 }, shape: 0.05, shapeStep: 0.05, shapeIn: 0.8 };
+/** A floating shape before its entrance. */
+const SHAPE_HIDDEN = { opacity: 0, scale: 0 };
 
 
 type Segment = { 
@@ -90,7 +89,9 @@ function ScrollTypewriter({
 }
 
 export function LifeHero() {
-  const [t] = useState(() => (introDone() ? ENTRANCE.arrive : ENTRANCE.intro));
+  const t = ENTRANCE;
+  const revealed = useIntroRevealed();
+  const show = revealed ? "show" : "hidden";
   /** Opacity + scale entrance of floating shape `i`; its idle drift is unchanged. */
   const shapeIn = (i: number) => ({ duration: t.shapeIn, delay: t.shape + i * t.shapeStep });
 
@@ -225,7 +226,7 @@ export function LifeHero() {
           whileDrag={{ scale: 1.1, cursor: "grabbing" }}
           style={{ cursor: "grab" }}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ 
+          animate={!revealed ? SHAPE_HIDDEN : { 
             opacity: 1, 
             scale: 1,
             x: [0, 20, -10, 15, 0], 
@@ -253,7 +254,7 @@ export function LifeHero() {
           whileDrag={{ scale: 1.1, cursor: "grabbing" }}
           style={{ cursor: "grab" }}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ 
+          animate={!revealed ? SHAPE_HIDDEN : { 
             opacity: 1, 
             scale: 1,
             x: [0, -20, 15, -10, 0], 
@@ -279,7 +280,7 @@ export function LifeHero() {
           whileDrag={{ scale: 1.1, cursor: "grabbing" }}
           style={{ cursor: "grab" }}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ 
+          animate={!revealed ? SHAPE_HIDDEN : { 
             opacity: 1, 
             scale: 1,
             x: [0, 15, -10, 20, 0], 
@@ -294,7 +295,7 @@ export function LifeHero() {
             rotate: { duration: 22, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
           }}
           viewBox="0 0 100 100" 
-          className="absolute bottom-[20%] md:bottom-[18%] left-[25%] md:left-[28%] w-[25vw] md:w-[15vw] h-[25vw] md:h-[15vw] pointer-events-auto drop-shadow-2xl"
+          className="absolute bottom-[42%] md:bottom-[18%] left-[6%] md:left-[28%] w-[18vw] md:w-[15vw] h-[18vw] md:h-[15vw] pointer-events-auto drop-shadow-2xl"
         >
           <path d="M50 0 L100 50 L75 50 L75 100 L25 100 L25 50 L0 50 Z" fill="#FF00FF" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" strokeLinejoin="round" />
           <path d="M50 0 L100 50 L75 50 L75 100 L25 100 L25 50 L0 50 Z" fill="url(#noisePattern)" style={{ mixBlendMode: 'overlay' }} opacity="0.3" />
@@ -307,7 +308,7 @@ export function LifeHero() {
           whileDrag={{ scale: 1.1, cursor: "grabbing" }}
           style={{ cursor: "grab" }}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ 
+          animate={!revealed ? SHAPE_HIDDEN : { 
             opacity: 1, 
             scale: 1,
             x: [0, -15, 20, -10, 0], 
@@ -322,7 +323,7 @@ export function LifeHero() {
             rotate: { duration: 25, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
           }}
           viewBox="0 0 100 100"
-          className="absolute bottom-[20%] md:bottom-[18%] right-[25%] md:right-[28%] w-[20vw] md:w-[12vw] h-[20vw] md:h-[12vw] pointer-events-auto drop-shadow-2xl"
+          className="absolute bottom-[40%] md:bottom-[18%] right-[6%] md:right-[28%] w-[15vw] md:w-[12vw] h-[15vw] md:h-[12vw] pointer-events-auto drop-shadow-2xl"
         >
           <path d="M35 0 H65 V35 H100 V65 H65 V100 H35 V65 H0 V35 H35 Z" fill="#00E676" stroke="rgba(255,255,255,0.4)" strokeWidth="2" strokeLinejoin="round" />
           <path d="M35 0 H65 V35 H100 V65 H65 V100 H35 V65 H0 V35 H35 Z" fill="url(#noisePattern)" style={{ mixBlendMode: 'overlay' }} opacity="0.3" />
@@ -335,7 +336,7 @@ export function LifeHero() {
           whileDrag={{ scale: 1.1, cursor: "grabbing" }}
           style={{ cursor: "grab" }}
           initial={{ opacity: 0, scale: 0 }}
-          animate={{ 
+          animate={!revealed ? SHAPE_HIDDEN : { 
             opacity: 1, 
             scale: 1,
             x: [0, 20, -15, 10, 0], 
@@ -360,19 +361,19 @@ export function LifeHero() {
       <motion.div 
         variants={containerVars}
         initial="hidden"
-        animate="show"
+        animate={show}
         className="flex justify-end items-start w-full font-mono text-[10px] uppercase tracking-widest text-fg-soft relative z-40 pointer-events-none"
       >
         <motion.div variants={itemVars} className="flex flex-col gap-1 text-right">
           <span>CHANDIGARH / INDIA</span>
-          <span>AGE 18</span>
+          <span>AGE {AGE}</span>
         </motion.div>
       </motion.div>
 
       <div className="flex flex-col justify-center items-center flex-1 w-full relative z-20 pointer-events-none">
         <motion.div 
           initial="hidden"
-          animate="show"
+          animate={show}
           className="flex flex-col items-center justify-center space-y-[-2vw] md:space-y-[-1vw]"
         >
           {["THE", "LIFE", "OF", "JOSH"].map((word, i) => (
@@ -381,7 +382,7 @@ export function LifeHero() {
               variants={largeTextVars}
               custom={i}
               initial="hidden"
-              animate="show"
+              animate={show}
               className="text-[15vw] md:text-[12vw] font-bold leading-none tracking-tighter text-white"
             >
               {word}
@@ -393,7 +394,7 @@ export function LifeHero() {
       <motion.div 
         variants={containerVars}
         initial="hidden"
-        animate="show"
+        animate={show}
         className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full items-end pb-24 md:pb-12 pt-8 relative z-40 pointer-events-none"
       >
         <motion.div variants={itemVars} className="text-xl md:text-2xl font-medium tracking-tight">
@@ -401,7 +402,7 @@ export function LifeHero() {
           <span className="text-fg-soft">Just the receipts.</span>
         </motion.div>
         <motion.div variants={itemVars} className="md:text-right font-mono text-xs text-fg-soft uppercase tracking-widest leading-loose">
-          18 years.<br />
+          {AGE} years.<br />
           Too many obsessions.<br />
           A few wins.<br />
           A few spectacular failures.<br />

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
+import { useIntroRevealed } from "@/lib/intro";
 
 /**
  * The persistent top-center navigation pill.
@@ -46,12 +47,15 @@ export function TopNav() {
   const lenis = useLenis();
   const [activeSection, setActiveSection] = useState<string>("top");
 
-  // For the tagline entrance animation delay
-  const [hasEntered, setHasEntered] = useState(false);
+  // Fades in once the intro has opened onto the site (at once when it is skipped);
+  // the tagline follows, and from then on it simply toggles.
+  const revealed = useIntroRevealed();
+  const [entered, setEntered] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setHasEntered(true), 4000);
+    if (!revealed) return;
+    const t = setTimeout(() => setEntered(true), 1500);
     return () => clearTimeout(t);
-  }, []);
+  }, [revealed]);
 
   const showTagline = pathname === "/life" ? false : (pathname !== "/" || activeSection === "top");
 
@@ -68,18 +72,16 @@ export function TopNav() {
     );
     if (targets.length === 0) return;
 
+    // Which observed section crosses the middle band, if any. Clearing it matters: the home
+    // chip and the "open to roles" tagline are meant for the hero only, not the whole page.
+    const crossing = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
-        let best: { id: string; ratio: number } | null = null;
         for (const entry of entries) {
-          if (
-            entry.isIntersecting &&
-            (best === null || entry.intersectionRatio > best.ratio)
-          ) {
-            best = { id: entry.target.id, ratio: entry.intersectionRatio };
-          }
+          if (entry.isIntersecting) crossing.add(entry.target.id);
+          else crossing.delete(entry.target.id);
         }
-        if (best) setActiveSection(best.id);
+        setActiveSection(SECTION_IDS.find((id) => crossing.has(id)) ?? "");
       },
       {
         root,
@@ -125,8 +127,8 @@ export function TopNav() {
     >
       <motion.nav
         initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 3.1, ease: [0.16, 1, 0.3, 1] }}
+        animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
+        transition={{ duration: 0.55, delay: revealed ? 0.4 : 0, ease: [0.16, 1, 0.3, 1] }}
         aria-label="primary navigation"
         className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-line bg-bg-soft/80 p-1.5 font-mono text-[13px] uppercase tracking-[0.2em] backdrop-blur-md"
       >
@@ -166,15 +168,14 @@ export function TopNav() {
           }
 
           const isHome = item.label === "home";
-          const isNow = item.label === "/now";
           
           const labelEl = (
             <span
               className={`relative z-10 px-5 py-2.5 transition-colors duration-200 ${
-                isHome 
-                  ? "text-bg" 
-                  : active 
-                    ? "text-accent" 
+                isHome && active
+                  ? "text-bg"
+                  : active
+                    ? "text-accent"
                     : "text-fg-soft group-hover:text-fg"
               }`}
             >
@@ -182,7 +183,8 @@ export function TopNav() {
             </span>
           );
           
-          const activePill = isHome && (
+          // home wears the accent pill only while you are on it
+          const activePill = isHome && active && (
             <span
               aria-hidden
               className="absolute inset-0 rounded-full bg-accent"
@@ -221,18 +223,18 @@ export function TopNav() {
       <motion.p
         initial={{ opacity: 0, y: -4 }}
         animate={{ 
-          opacity: showTagline ? 1 : 0, 
-          y: showTagline ? 0 : -4 
+          opacity: showTagline && revealed ? 1 : 0, 
+          y: showTagline && revealed ? 0 : -4 
         }}
         transition={{ 
           duration: 0.5, 
-          delay: (showTagline && !hasEntered) ? 3.4 : 0, 
+          delay: showTagline && !entered ? 0.7 : 0, 
           ease: [0.16, 1, 0.3, 1] 
         }}
         className="mt-2.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-fg-soft"
       >
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 animate-ping" />
+          <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
         </span>
         open to roles. picky about them.
