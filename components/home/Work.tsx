@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { projects } from "@/lib/data/projects";
 import { EASE_OUT_EXPO, fadeUp } from "@/lib/motion";
-import { Takeover } from "./work/Takeover";
+import { Billboard } from "./work/Billboard";
 
 /**
- * Selected work: three startups, each taking over the screen in its own brand colours.
+ * Selected work: three startups on one turning billboard.
  * Every number on screen comes from lib/data/projects.ts and must stay true.
  */
 export function Work() {
@@ -47,7 +46,7 @@ export function Work() {
         </motion.p>
       </div>
 
-      <Takeover projects={projects} />
+      <Billboard />
     </section>
   );
 }

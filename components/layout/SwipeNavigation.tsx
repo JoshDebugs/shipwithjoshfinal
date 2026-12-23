@@ -24,7 +24,7 @@ export function SwipeNavigation() {
     if (!window.matchMedia(TOUCH_SCREEN).matches) return;
 
     let touchStartX = 0;
-    let touchEndX = 0;
+    let touchStartY = 0;
     let ignoreGesture = false;
 
     // Interactive areas (drag-to-twist, scrubbers…) opt out with data-swipe-ignore.
@@ -34,17 +34,19 @@ export function SwipeNavigation() {
     const handleTouchStart = (e: TouchEvent) => {
       ignoreGesture = inIgnoredArea(e.target);
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
       if (ignoreGesture) return;
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
+      const { screenX, screenY } = e.changedTouches[0];
+      handleSwipe(screenX - touchStartX, screenY - touchStartY);
     };
 
-    const handleSwipe = () => {
-      const swipeDistance = touchEndX - touchStartX;
+    const handleSwipe = (swipeDistance: number, drop: number) => {
       const minSwipeDistance = 75;
+      // more up or down than sideways: that was a scroll
+      if (Math.abs(drop) > Math.abs(swipeDistance)) return;
 
       if (swipeDistance > minSwipeDistance) {
         // Swipe Right -> previous page

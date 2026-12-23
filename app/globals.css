@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
+/* a phone held sideways, or a small window zoomed in */
+@custom-variant short (@media (max-height: 540px));
+
 @theme {
   --color-bg: #0a0a0a;
   --color-bg-soft: #111111;

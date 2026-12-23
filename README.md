@@ -7,7 +7,7 @@ Personal site of Joshmann Singh: work, case studies, a monthly now page, a study
 - [Next.js 15](https://nextjs.org) (App Router), React 19, TypeScript
 - Tailwind CSS v4
 - framer-motion, Lenis (smooth scroll), GSAP (shared ticker)
-- three.js with React Three Fiber (the /life worlds)
+- three.js with React Three Fiber (the Work billboard and the /life worlds)
 - React Flow with dagre (the roadmap mind map)
 
 ## Getting started
@@ -22,7 +22,7 @@ npm run build      # production build
 npm start          # serve the production build
 npm run typecheck  # tsc --noEmit
 npm run covers     # redraw the Lab card covers (needs Google Chrome and cwebp)
-npm run shots      # re-capture the live-site shots in the Work section (same needs)
+npm run billboard  # reprint the Work billboard's posters (same needs)
 ```
 
 ## Routes
@@ -44,7 +44,7 @@ app/                    routes (App Router), root layout, page transition, API
 components/
   layout/               app shell: frame, top nav, intro, cursor, swipe navigation
   home/                 home page sections
-    work/               the Work takeover: stage, chapters, wipes, rolling numbers
+    work/               the Work billboard: its 3D scene, its choreography, the scroll that turns it
   case-study/           case-study body
   lab/                  Lab project page body
   roadmap/              roadmap mind map
@@ -58,15 +58,18 @@ lib/
   motion.ts             shared animation presets
   intro.ts              intro overlay state (reveal signal for entrances)
   site.ts               canonical site URL (metadata, sitemap, robots)
-public/assets/          images (Lab covers in lab/, Work section shots in work/)
+  webgl.ts              whether this browser can draw our 3D, and on a graphics chip
+public/assets/          images (Lab covers in lab/, the billboard's posters in work/billboard/)
+scripts/chrome.mjs      headless Chrome, shared by the two image renderers below
 scripts/lab-covers/     Lab card cover art and its renderer
-scripts/work-shots/     captures the live sites shown in the Work section
-docs/                   design notes (/life, the Work section spec, the PM plan)
+scripts/billboard/      billboard posters, 3D letters and still pictures, and their renderer
+docs/                   design notes (/life, the Work section, the PM plan)
 ```
 
 ## Editing content
 
-- Projects and case studies: `lib/data/projects.ts`. Each project's `showcase` is its chapter in the home page Work section (colours, the big number, facts, images). Everything there is shown at poster size, so keep it true and in step with the case study.
+- Projects and case studies: `lib/data/projects.ts`.
+- The billboard: each project's `poster` (one line, one number, one caption) in the same file, and its colours in `components/home/work/billboard/faces.ts`. Both are printed into pictures, so after changing them run `npm run billboard`, then, with the site running, `npm run billboard -- stills`. It's shown at poster size, so keep it true and in step with the case study.
 - Lab builds: `lib/data/ai-projects.ts` for the cards, `lib/data/lab-details.ts` for each project page. Each cover is drawn in `scripts/lab-covers/covers.mjs`: add one under the project's id, then run `npm run covers -- <id>`.
 - Roadmap: `lib/data/roadmap.ts` (progress in `roadmap-status.json`, saved from the roadmap page in development)
 - Now page: `app/now/page.tsx`

@@ -21,24 +21,10 @@
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { hasWebGL } from "@/lib/webgl";
 import { useStage, useWorld } from "./runtime";
 
 const Canvas = dynamic(() => import("@react-three/fiber").then((m) => m.Canvas), { ssr: false });
-
-let webglSupport: boolean | null = null;
-function hasWebGL(): boolean {
-  if (webglSupport !== null) return webglSupport;
-  try {
-    // three.js r163+ needs WebGL2; a WebGL1-only device gets the fallback.
-    const gl = document.createElement("canvas").getContext("webgl2");
-    webglSupport = !!gl;
-    // the probe's context counts against the browser's live-context limit: release it
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-  } catch {
-    webglSupport = false;
-  }
-  return webglSupport;
-}
 
 /** Anything that throws inside the 3D tree lands here and shows the world's 2D fallback. */
 class CanvasBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {

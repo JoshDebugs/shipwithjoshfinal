@@ -44,40 +44,17 @@ export type CaseStudy = {
 };
 
 /**
- * A project's chapter in the home page Work section, where each startup takes over the
- * screen in its own brand colours. Every value here is shown at poster size, so every
- * value must be true and match the case study below it.
+ * What a startup's face of the home page billboard says, at poster size: every word must be
+ * true and match the case study below it. The posters are pictures, so after a change here
+ * run `npm run billboard`, then, with the site running, `npm run billboard -- stills`.
  */
-export type Showcase = {
-  /** Which side the product images sit on at desktop widths. */
-  media: "right" | "left";
-  /** The wipe that brings the chapter in, built from what the company does. */
-  wipe: "candles" | "lid" | "calendar";
-  theme: {
-    /** The flat brand field. */
-    bg: string;
-    /** Body text. */
-    ink: string;
-    /** The name and the big number, when they differ from `ink`. */
-    display?: string;
-    /** Small marks: the status dot and the focus ring. */
-    accent: string;
-  };
+export type Poster = {
   /** The one-liner under the name. */
   line: string;
-  status: string;
-  /** The one number the chapter is built around. Its digits roll in. */
-  big: { value: string; caption: string };
-  /** Where `big` came from, drawn as a bar. Shares add up to 100. */
-  split?: { label: string; value: string; share: number }[];
-  facts: { value: string; label: string }[];
-  role: string;
-  site?: { label: string; href: string };
-  /**
-   * The first shot is the main one; a second `photo` sits on it as a print. A screen bleeds
-   * off the stage edge unless `frame: "whole"`, for shots where every part is the evidence.
-   */
-  shots: { src: string; alt: string; width: number; height: number; kind: "screen" | "photo"; frame?: "bleed" | "whole" }[];
+  /** The one big number, raised off the board in 3D. */
+  number: string;
+  /** What the number counts. Reads on from it: "2 days" + "to build a working v1". */
+  caption: string;
 };
 
 export type Project = {
@@ -93,12 +70,11 @@ export type Project = {
   bullets: string[];
   stack: string[];
   role: string;
-  previewImage: string;
   hero: { src: string; alt: string; aspect: string };
   gallery: { src: string; alt: string }[];
   links?: { label: string; href: string }[];
   websiteUrl?: string;
-  showcase: Showcase;
+  poster: Poster;
   caseStudy: CaseStudy;
 };
 
@@ -126,41 +102,21 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "AI agents", "Charts", "Paper trading"],
     role: "Co-founder · CMO/CFO · product UX, positioning, research",
-    previewImage: "/assets/Lazybull1.png",
     hero: {
       src: "/assets/Lazybull1.png",
-      alt: "LazyBull dashboard with AI overlay",
+      alt: "LazyBull's quant workbench, with several bots set to analyze one stock",
       aspect: "16 / 10",
     },
     websiteUrl: "https://lazybull.us",
-    showcase: {
-      media: "right",
-      wipe: "candles",
-      theme: { bg: "#00F884", ink: "#050505", accent: "#050505" },
+    poster: {
       line: "Quant trading, without the PhD.",
-      status: "Live, still building",
-      big: { value: "2 days", caption: "From idea to a working v1 as a team of three, 3 to 5 May 2026." },
-      facts: [
-        { value: "141", label: "commits in three weeks of July" },
-        { value: "9", label: "early testers whose feedback set our priorities" },
-        { value: "3", label: "co-founders: a CTO, a CEO and me" },
-      ],
-      role: "My role: co-founder, CMO/CFO. Product UX, positioning, research.",
-      site: { label: "lazybull.us", href: "https://lazybull.us" },
-      shots: [
-        {
-          src: "/assets/work/lazybull-workbench.webp",
-          alt: "LazyBull's options workbench (July 2026): drag across strikes to build a strategy, over a live options chain",
-          width: 1380,
-          height: 780,
-          kind: "screen",
-        },
-      ],
+      number: "2 days",
+      caption: "to build a working v1",
     },
     gallery: [
-      { src: "/assets/Lazybull2.png", alt: "LazyBull AI analysis panel" },
-      { src: "/assets/LazyBull3.png", alt: "LazyBull learning module" },
-      { src: "/assets/LazyBull4.png", alt: "LazyBull quant model view" },
+      { src: "/assets/Lazybull2.png", alt: "LazyBull's Learn page" },
+      { src: "/assets/LazyBull3.png", alt: "LazyBull's landing page, with a sample options trade explained in plain English" },
+      { src: "/assets/LazyBull4.png", alt: "LazyBull's Pro charting terminal" },
     ],
     caseStudy: {
       problem:
@@ -202,7 +158,7 @@ export const projects: Project[] = [
         { role: "CEO", owns: "Growth, operations and networking." },
       ],
       timeline: [
-        { when: "May 2026", what: "The idea, and a first version in 2 days (3 to 5 May). Live on 14 May." },
+        { when: "May 2026", what: "A first version, built in 2 days (3 to 5 May). Live on 14 May." },
         { when: "June", what: "Ideation: positioning, strategy and the pitch deck." },
         { when: "July", what: "The rebuild: 141 commits in three weeks, adding pricing, Greeks, a portfolio, safety pages and the Pro ticket." },
         { when: "Now", what: "A working prototype, getting ready for a private beta." },
@@ -219,7 +175,7 @@ export const projects: Project[] = [
         signals: [
           { name: "Activation", detail: "Share of sign-ups who finish a first lesson and solve a first problem in week one." },
           { name: "Retention", detail: "Learners still practicing every week, four weeks after joining." },
-          { name: "Willingness to pay", detail: "Conversion from the free curriculum to Plus at ₹499 / $12 a month." },
+          { name: "Willingness to pay", detail: "Conversion from the free curriculum to Plus at ₹399 / $19 a month." },
           { name: "Evidence quality", detail: "Share of user strategies that pass out-of-sample and cost checks." },
         ],
       },
@@ -232,7 +188,7 @@ export const projects: Project[] = [
         "A private beta with campus quants first, reached through contests.",
         "Instrument the funnel before adding features: sign-up, first lesson, first problem solved, still practicing in week four.",
         "Fix discovery first with simpler onboarding, then broker integrations, the active trader's blocker.",
-        "Test the price: free to Plus conversion at ₹499 / $12 a month.",
+        "Test the price: free to Plus conversion at ₹399 / $19 a month.",
       ],
       outcome:
         "Not a result yet: a thesis with a working prototype. The beta has to prove four things: that learners activate, come back, pay, and ship strategies that hold up.",
@@ -262,48 +218,16 @@ export const projects: Project[] = [
     ],
     stack: ["Custom storefront", "Box configurator", "IRL ops", "Corporate gifting"],
     role: "Co-founder · CTO/CMO · website, product design, social",
-    previewImage: "/assets/fragsnflavswebsite.png",
     hero: {
       src: "/assets/fragsnflavswebsite.png",
       alt: "Frags n Flavs storefront",
       aspect: "16 / 10",
     },
     websiteUrl: "https://fragsnflavs.com",
-    showcase: {
-      media: "left",
-      wipe: "lid",
-      theme: { bg: "#18235C", ink: "#F3E8D2", display: "#EDC35C", accent: "#EDC35C" },
+    poster: {
       line: "Premium instant gifting.",
-      status: "Sold to real buyers from March to April 2026, then wound down.",
-      big: { value: "₹50k", caption: "in sales: two stalls in Gurgaon, the website I built and one corporate order." },
-      split: [
-        { label: "Stalls", value: "₹17k", share: 34 },
-        { label: "Website", value: "₹25k", share: 50 },
-        { label: "Corporate", value: "₹8k", share: 16 },
-      ],
-      facts: [
-        { value: "51", label: "boxes sold" },
-        { value: "~6 weeks", label: "from idea to launch" },
-        { value: "₹200–300", label: "margin per box" },
-      ],
-      role: "My role: co-founder, CTO/CMO. Brand, box design, storefront and socials.",
-      site: { label: "fragsnflavs.com", href: "https://fragsnflavs.com" },
-      shots: [
-        {
-          src: "/assets/work/fnf-storefront.webp",
-          alt: "The Frags n Flavs storefront: “Luxury Wrapped Gifts as Emotion” over gold and blue satin",
-          width: 2000,
-          height: 1250,
-          kind: "screen",
-        },
-        {
-          src: "/assets/work/fnf-box.webp",
-          alt: "A Frags n Flavs gift box in black and gold beside an open one holding a cookie jar and snack pouches",
-          width: 722,
-          height: 760,
-          kind: "photo",
-        },
-      ],
+      number: "₹50k",
+      caption: "in sales, March to April 2026",
     },
     gallery: [
       { src: "/assets/FRAGSNFLAVS.png", alt: "Frags n Flavs box" },
@@ -389,58 +313,37 @@ export const projects: Project[] = [
       "Its client was The Hollywood, a rooftop restaurant with boutique rooms and an events space in Punjab. I designed and built the whole site, and the booking and database systems behind it, in about 10 days.",
     bullets: [
       "Designed and built The Hollywood's whole site: overview, accommodations, dining, experiences, offers, location and contacts.",
-      "Built online booking for the restaurant, the rooftop bar and private events, behind a Google sign-in.",
+      "Built online booking for rooms and tables, behind a Google sign-in.",
       "Built the database that keeps every booking on track.",
       "Shipped in about 10 days, on budget. The client reports 300+ visitors.",
     ],
     stack: ["Web design", "Booking flow", "Database", "Google sign-in"],
     role: "Founder · solo · design, build, booking + database",
-    previewImage: "/assets/work/hollywood-site.webp",
     hero: {
       src: "/assets/work/hollywood-site.webp",
       alt: "The Hollywood's website: the “Explore The Hollywood” hero with its booking bar. Guests in the background photo are blurred.",
       aspect: "16 / 10",
     },
-    websiteUrl: "https://thehollywood.in",
-    showcase: {
-      media: "right",
-      wipe: "calendar",
-      theme: { bg: "#ECE0C8", ink: "#1E150E", accent: "#A0722A" },
+    poster: {
       line: "My one-person web studio.",
-      status: "Client: The Hollywood, a rooftop restaurant with boutique rooms in Punjab.",
-      big: { value: "10 days", caption: "About how long it took to ship The Hollywood's booking and database system, solo." },
-      facts: [
-        { value: "1 client", label: "delivered on budget" },
-        { value: "300+", label: "visitors, as reported by the client" },
-        { value: "Still live", label: "at thehollywood.in" },
-      ],
-      role: "My role: founder. Design, build, booking and database.",
-      site: { label: "thehollywood.in", href: "https://thehollywood.in" },
-      shots: [
-        {
-          src: "/assets/work/hollywood-site.webp",
-          alt: "The Hollywood's website: the “Explore The Hollywood” hero with its booking bar for date, type and guests. Guests in the background photo are blurred.",
-          width: 2000,
-          height: 1250,
-          kind: "screen",
-          frame: "whole",
-        },
-      ],
+      number: "~10 days",
+      caption: "to ship The Hollywood's site and booking system",
     },
     gallery: [],
     caseStudy: {
       problem:
         "The Hollywood, a rooftop restaurant with boutique rooms and an events space in Punjab, needed guests to book online and one system to keep every booking on track.",
       users: [
-        { who: "The Hollywood's guests", detail: "People booking a table at the restaurant, a spot at the rooftop bar, or a private event." },
+        { who: "The Hollywood's guests", detail: "People booking a room, or a table at the restaurant." },
         { who: "The Hollywood's team", detail: "Who needed every booking in one place." },
       ],
       approach:
         "One studio, one client, done properly. Design and build the whole site, and put the booking flow and the database behind it at the centre, so every booking lands in one place.",
       whatIBuilt: [
         "The whole site: overview, accommodations, dining, experiences, offers, location and contacts.",
-        "A booking flow: pick a date, what you're booking (the restaurant, the rooftop bar or a private event) and how many guests, after signing in with Google.",
-        "The database that stores and tracks every booking.",
+        "A booking flow for rooms and for tables: pick the dates, the number of guests and the room type or seating, after signing in with Google.",
+        "The database that stores every booking.",
+        "A staff dashboard behind its own login: today's rooms and tables, with each booking on hold, confirmed or rejected.",
       ],
       results: [
         { value: "~10 days", label: "from start to launch, solo" },
@@ -454,8 +357,8 @@ export const projects: Project[] = [
         "Agree on the number of revision rounds before the build starts.",
       ],
       outcome:
-        "The Hollywood's site is live at thehollywood.in, with online booking for the restaurant, the rooftop bar and private events. One client, delivered solo and on budget.",
-      outcomeStat: { value: "~10 days", label: "to a live booking system" },
+        "The Hollywood got its whole site, online booking for rooms and tables, and one dashboard for every booking. One client, delivered solo and on budget.",
+      outcomeStat: { value: "~10 days", label: "to a working booking system" },
     },
   },
 ];

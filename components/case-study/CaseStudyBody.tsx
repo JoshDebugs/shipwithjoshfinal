@@ -387,8 +387,8 @@ export function CaseStudyBody({ project }: { project: Project }) {
 
       {/*
        * Lessons — renders only if `caseStudy.learnings` is populated.
-       * Schema-supported in `lib/data/projects.ts` but currently empty across
-       * all projects. Add real entries when you have them.
+       * Filled for Frags n Flavs and StarScale in `lib/data/projects.ts`;
+       * LazyBull has none yet.
        */}
       {cs.learnings && cs.learnings.length > 0 && (
         <Section eyebrow="// what i learned">
@@ -408,7 +408,7 @@ export function CaseStudyBody({ project }: { project: Project }) {
 
       {/*
        * Links — live demo, repo, etc. Renders only if `project.links` is
-       * populated. Same as above: schema-supported, currently empty. Drop
+       * populated. Schema-supported, currently empty. Drop
        * real URLs in `lib/data/projects.ts` per project when ready.
        */}
       {project.links && project.links.length > 0 && (

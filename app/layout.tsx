@@ -66,6 +66,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <head>
+        {/* entrances are served hidden for JavaScript to play: without it, show everything */}
+        <noscript>
+          <style>{'.reveal,[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}[style*="letter-spacing:0.4em"]{letter-spacing:-.04em!important}'}</style>
+        </noscript>
+      </head>
       <body>
         {/*
          * Persistent app frame — locked to the viewport, draws the border,

@@ -1,6 +1,6 @@
 # Work section redesign: "Takeover"
 
-Status: design approved in conversation (direction A, parts 1–3), spec awaiting owner review.
+Status: **replaced on 22 Dec 2026** by the [billboard](2026-12-22-work-billboard-design.md). Kept for the record; its code was last in commit `2591548`. Two facts below are out of date: what The Hollywood's guests could book, and that its site is live. The case study has the current ones.
 Date: 2 Dec 2026. Replaces the current `components/home/Work.tsx` + `components/home/ProjectRow.tsx`.
 
 ## 1. Goal

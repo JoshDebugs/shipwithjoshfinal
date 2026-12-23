@@ -6,7 +6,7 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { CaseStudyBody } from "@/components/case-study/CaseStudyBody";
 
 /**
- * Case-study route, reached from the home page's project rows, the
+ * Case-study route, reached from the home page's billboard, the
  * next-project chain, or a shared link. The story itself lives in
  * `<CaseStudyBody>`; this route adds the header and footer chrome.
  */

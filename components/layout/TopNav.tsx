@@ -99,7 +99,8 @@ export function TopNav() {
     // native fallback). From any other route: navigate to `/#id`, then the
     // home page mounts and Lenis takes the user the rest of the way.
     if (pathname !== "/") {
-      router.push(`/#${id}`);
+      // "/#top" would keep this page's scroll position: Next only scrolls the window for it
+      router.push(id === "top" ? "/" : `/#${id}`);
       return;
     }
     if (id === "top") {
