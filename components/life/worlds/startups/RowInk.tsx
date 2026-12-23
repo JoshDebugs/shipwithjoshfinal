@@ -93,7 +93,7 @@ export function RowInk({ row, children }: { row: Row; children?: ReactNode }) {
           <span>{row.text}</span>
           <Leader />
           <span style={{ ...DOTO, fontSize: "var(--fs-money)", position: "relative" }}>
-            {row.money ? <Money amount={row.money} /> : row.right}
+            {row.money ? <Money amount={row.money} /> : <DotText text={row.right ?? ""} />}
             {children}
           </span>
         </div>

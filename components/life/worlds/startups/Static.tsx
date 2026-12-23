@@ -17,7 +17,7 @@ import { BicepSticker, Bow, DotText } from "./glyphs";
 import { RowInk } from "./RowInk";
 import { IDX, ROWS, STAMP_LAND } from "./rows";
 import { Stamp } from "./Stamp";
-import { tagLayout } from "./SwingTag";
+import { SwingTag, tagLayout } from "./SwingTag";
 import { wordEm } from "./words";
 
 /** Printer top surface depth (matches the live printer). */
@@ -77,7 +77,7 @@ export default function StartupsStatic() {
     : [
         { text: "SHIPPED.", y: y("s-name") + h("s-name") * 0.5 },
         { text: "SOLD IRL.", y: y("f-ribbon") + h("f-ribbon") * 0.5 },
-        { text: "FOR SALE.", y: y("l-name") + h("l-name") * 0.5 },
+        { text: "BUILDING.", y: y("l-name") + h("l-name") * 0.5 },
         { text: "VISIT AGAIN.", y: y("ty1") + h("ty1"), scale: 0.82 },
       ];
 
@@ -291,13 +291,15 @@ export default function StartupsStatic() {
             HIDDEN
           </div>
 
-          {/* 002 · LIVE + SOLD IRL */}
+          {/* 002 · SOLD IRL */}
           <Placed x={hitF.x} y={hitF.y} rotate={STAMP_LAND.f.tilt} blend>
-            <Stamp id="static-sold" lines={["LIVE +", "SOLD IRL"]} label="Live + sold IRL" color={C.teal} width={stampF} seed={23} />
+            <Stamp id="static-sold" lines={["SOLD IRL"]} color={C.teal} width={stampF} seed={12} />
           </Placed>
 
-          {/* 003 · FOR SALE swing tag, hanging still */}
-          <StaticTag g={g} top={y(tagRow)} tag={tag} />
+          {/* 003 · STILL BUILDING swing tag, hanging still */}
+          <div aria-hidden className="absolute left-0" style={{ top: y(tagRow), width: 0, height: 0 }}>
+            <SwingTag g={g} rowH={h(tagRow)} tilt={mobile ? -5 : 7} />
+          </div>
 
           {/* the scan: laser line + BEEP. */}
           <div
@@ -364,70 +366,6 @@ function Placed({ x, y, rotate, blend, children }: { x: number; y: number; rotat
   return (
     <div aria-hidden className="absolute" style={{ left: x, top: y, transform: `translate(-50%, -50%) rotate(${rotate}deg)`, mixBlendMode: blend ? "multiply" : undefined }}>
       {children}
-    </div>
-  );
-}
-
-function StaticTag({ g, top, tag }: { g: Geo; top: number; tag: ReturnType<typeof tagLayout> }) {
-  const u = g.u;
-  const { hole, pivot, w, h, str } = tag;
-  const swing = g.mobile ? -5 : 7;
-  return (
-    <div aria-hidden className="absolute left-0" style={{ top, width: 0, height: 0 }}>
-      <span
-        aria-hidden
-        className="absolute rounded-full"
-        style={{ left: hole.x - 4 * u, top: hole.y - 4 * u, width: 8 * u, height: 8 * u, background: C.ink, boxShadow: `0 0 0 ${1.5 * u}px ${C.paperDeep}` }}
-      />
-      {!g.mobile && (
-        <svg aria-hidden className="absolute left-0 top-0 overflow-visible" width={1} height={1}>
-          <path
-            d={`M ${hole.x} ${hole.y} C ${hole.x + 18 * u} ${hole.y - 26 * u}, ${pivot.x - 12 * u} ${pivot.y - 30 * u}, ${pivot.x} ${pivot.y}`}
-            stroke={C.paper}
-            strokeWidth={1.6 * u}
-            fill="none"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-      <div className="absolute" style={{ left: pivot.x, top: pivot.y, width: 0, height: 0, transform: `rotate(${swing}deg)`, transformOrigin: "0 0" }}>
-        <span aria-hidden className="absolute" style={{ left: -0.8 * u, top: 0, width: 1.6 * u, height: str, background: g.mobile ? C.ink : C.paper }} />
-        <div
-          role="img"
-          aria-label="For sale"
-          className="absolute flex flex-col items-center justify-center"
-          style={{
-            left: -w / 2,
-            top: str,
-            width: w,
-            height: h,
-            background: C.pink,
-            color: C.paper,
-            clipPath: `polygon(${14 * u}px 0, ${w - 14 * u}px 0, 100% ${14 * u}px, 100% 100%, 0 100%, 0 ${14 * u}px)`,
-            borderRadius: `0 0 ${6 * u}px ${6 * u}px`,
-            fontFamily: "var(--f-rubik-mono)",
-            fontSize: (g.mobile ? 17 : 21) * u,
-            lineHeight: 1.05,
-            letterSpacing: "0.02em",
-            paddingTop: 10 * u,
-            boxShadow: `inset 0 0 0 ${2 * u}px ${C.ribbonFold}`,
-          }}
-        >
-          <span
-            aria-hidden
-            className="absolute rounded-full"
-            style={{ top: 7 * u, left: "50%", width: 8 * u, height: 8 * u, marginLeft: -4 * u, background: C.paper, boxShadow: `0 0 0 ${2 * u}px ${C.ribbonFold}` }}
-          />
-          {g.mobile ? (
-            <span aria-hidden>FOR SALE</span>
-          ) : (
-            <>
-              <span aria-hidden>FOR</span>
-              <span aria-hidden>SALE</span>
-            </>
-          )}
-        </div>
-      </div>
     </div>
   );
 }

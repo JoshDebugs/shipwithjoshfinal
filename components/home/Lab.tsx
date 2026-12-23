@@ -101,22 +101,6 @@ export function Lab() {
             </div>
           ))}
         </div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-15%" }}
-          transition={{
-            duration: 0.7,
-            delay: 0.2,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="mt-12 md:mt-16 max-w-xl text-sm md:text-base text-fg-soft leading-relaxed"
-        >
-          The flagships are above.{" "}
-          <span className="text-fg">These are the studio floor</span>, where
-          the practice happens.
-        </motion.p>
       </div>
     </section>
   );

@@ -234,7 +234,7 @@ const stack: Category[] = [
     wide: true,
     items: [
       { name: "Ownership", reason: "owned Frags n Flavs' storefront, product design and socials." },
-      { name: "Speed", reason: "LazyBull's v1 shipped in 2 days, as a team of three." },
+      { name: "Speed", reason: "LazyBull's v1 took 2 days to build." },
       { name: "Curiosity", reason: "too many obsessions. some turn into products." },
       { name: "Taste", reason: "picky about details. and about roles." },
       { name: "Resilience", reason: "a few spectacular failures. still building." },

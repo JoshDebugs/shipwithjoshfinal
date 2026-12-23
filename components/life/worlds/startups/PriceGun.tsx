@@ -13,14 +13,14 @@ import { C } from "./colors";
 import { GUN_HOTSPOT, PriceGunSvg, rupeeMarkup } from "./glyphs";
 
 const FACTS: { text: string; money?: boolean }[] = [
-  { text: "70K", money: true },
-  { text: "3 CLIENTS" },
-  { text: "SHIPPED" },
-  { text: "42K", money: true },
-  { text: "3 MONTHS" },
+  { text: "50K", money: true },
+  { text: "51 BOXES" },
   { text: "SOLD IRL" },
   { text: "2 DAYS" },
-  { text: "FOR SALE" },
+  { text: "BUILDING" },
+  { text: "1 CLIENT" },
+  { text: "ON BUDGET" },
+  { text: "SHIPPED" },
 ];
 const MAX = 24;
 

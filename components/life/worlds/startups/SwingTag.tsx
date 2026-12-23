@@ -1,34 +1,39 @@
 /**
- * LazyBull's FOR SALE swing tag. Desktop: tied through a punched hole and
- * hung off the paper's right edge into the room. Phone: hung inside its own
- * zone on the paper. The engine drops it on its string and swings it.
+ * LazyBull's swing tag, STILL BUILDING. Desktop: tied through a punched hole
+ * and hung off the paper's right edge into the room. Phone: hung inside its
+ * own zone on the paper. In the live world the engine drops it on its string
+ * and swings it; on the still receipt it hangs at a fixed tilt.
  */
 import { C } from "./colors";
 import type { Refs } from "./engine";
 import type { Geo } from "./geometry";
 
+const LINES = ["STILL", "BUILDING"];
+const TRACK = 0.02; // letter-spacing, em
+const STEP = 0.85 + TRACK; // Rubik Mono One is monospaced: one letter's step, em
+
 export function tagLayout(g: Geo, rowH: number) {
   const u = g.u;
   const hole = g.mobile ? { x: g.rw * 0.5, y: 10 * u } : { x: g.rw - 16 * u, y: rowH * 0.5 };
-  const pivot = g.mobile ? { x: g.rw * 0.5, y: 10 * u } : { x: g.rw + 52 * u, y: rowH * 0.5 + 10 * u };
-  const w = (g.mobile ? 128 : 104) * u;
-  const h = (g.mobile ? 60 : 92) * u;
+  const pivot = g.mobile ? { x: g.rw * 0.5, y: 10 * u } : { x: g.rw + 62 * u, y: rowH * 0.5 + 10 * u };
+  const w = 124 * u;
+  const h = (g.mobile ? 68 : 92) * u;
   const str = (g.mobile ? 8 : 14) * u;
   return { hole, pivot, w, h, str };
 }
 
-export function SwingTag({ g, R, rowH }: { g: Geo; R: Refs; rowH: number }) {
+/** Pass `R` to let the engine swing it, or `tilt` (degrees) to hang it still. */
+export function SwingTag({ g, rowH, R, tilt = 0 }: { g: Geo; rowH: number; R?: Refs; tilt?: number }) {
   const u = g.u;
   const { hole, pivot, w, h, str } = tagLayout(g, rowH);
   return (
     <>
       <span
-        aria-hidden
         className="absolute rounded-full"
         style={{ left: hole.x - 4 * u, top: hole.y - 4 * u, width: 8 * u, height: 8 * u, background: C.ink, boxShadow: `0 0 0 ${1.5 * u}px ${C.paperDeep}` }}
       />
       {!g.mobile && (
-        <svg aria-hidden className="absolute left-0 top-0 overflow-visible" width={1} height={1}>
+        <svg className="absolute left-0 top-0 overflow-visible" width={1} height={1}>
           <path
             d={`M ${hole.x} ${hole.y} C ${hole.x + 18 * u} ${hole.y - 26 * u}, ${pivot.x - 12 * u} ${pivot.y - 30 * u}, ${pivot.x} ${pivot.y}`}
             stroke={C.paper}
@@ -39,19 +44,17 @@ export function SwingTag({ g, R, rowH }: { g: Geo; R: Refs; rowH: number }) {
         </svg>
       )}
       <div
-        ref={(el) => {
-          R.swingWrap = el;
-        }}
+        ref={
+          R &&
+          ((el) => {
+            R.swingWrap = el;
+          })
+        }
         className="absolute"
-        style={{ left: pivot.x, top: pivot.y, width: 0, height: 0, transformOrigin: "0 0", opacity: 0 }}
+        style={{ left: pivot.x, top: pivot.y, width: 0, height: 0, transformOrigin: "0 0", transform: `rotate(${tilt}deg)`, opacity: R ? 0 : 1 }}
       >
-        <span aria-hidden className="absolute" style={{ left: -0.8 * u, top: 0, width: 1.6 * u, height: str, background: g.mobile ? C.ink : C.paper }} />
+        <span className="absolute" style={{ left: -0.8 * u, top: 0, width: 1.6 * u, height: str, background: g.mobile ? C.ink : C.paper }} />
         <div
-          ref={(el) => {
-            R.swing = el;
-          }}
-          role="img"
-          aria-label="For sale"
           className="absolute flex flex-col items-center justify-center"
           style={{
             left: -w / 2,
@@ -63,26 +66,21 @@ export function SwingTag({ g, R, rowH }: { g: Geo; R: Refs; rowH: number }) {
             clipPath: `polygon(${14 * u}px 0, ${w - 14 * u}px 0, 100% ${14 * u}px, 100% 100%, 0 100%, 0 ${14 * u}px)`,
             borderRadius: `0 0 ${6 * u}px ${6 * u}px`,
             fontFamily: "var(--f-rubik-mono)",
-            fontSize: (g.mobile ? 17 : 21) * u,
             lineHeight: 1.05,
-            letterSpacing: "0.02em",
-            paddingTop: 10 * u,
+            paddingTop: (g.mobile ? 13 : 10) * u,
             boxShadow: `inset 0 0 0 ${2 * u}px ${C.ribbonFold}`,
           }}
         >
           <span
-            aria-hidden
             className="absolute rounded-full"
             style={{ top: 7 * u, left: "50%", width: 8 * u, height: 8 * u, marginLeft: -4 * u, background: C.paper, boxShadow: `0 0 0 ${2 * u}px ${C.ribbonFold}` }}
           />
-          {g.mobile ? (
-            <span aria-hidden>FOR SALE</span>
-          ) : (
-            <>
-              <span aria-hidden>FOR</span>
-              <span aria-hidden>SALE</span>
-            </>
-          )}
+          {/* both lines are set to one width, so the short word prints bigger */}
+          {LINES.map((line) => (
+            <span key={line} style={{ fontSize: (w - 22 * u) / (line.length * STEP), letterSpacing: `${TRACK}em` }}>
+              {line}
+            </span>
+          ))}
         </div>
       </div>
     </>

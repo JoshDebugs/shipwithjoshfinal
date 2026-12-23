@@ -32,7 +32,7 @@ export function DotRupee({ style }: { style?: CSSProperties }) {
   );
 }
 
-/** "₹70K": real text for readers, dot-matrix rupee for eyes. */
+/** "₹50K": real text for readers, dot-matrix rupee for eyes. */
 export function Money({ amount, style }: { amount: string; style?: CSSProperties }) {
   return (
     <span style={{ whiteSpace: "nowrap", ...style }}>
@@ -51,7 +51,8 @@ export function rupeeMarkup(): string {
 
 /* ----------------------------------------------------------- punctuation */
 
-// Doto draws "." and ":" as crosses that read like "+"; print plain dot blocks instead.
+// Doto draws "." and ":" as crosses that read like "+", and "~" up where a quote mark sits.
+// Print plain dot blocks and a mid-height tilde instead.
 const PUNCT: Record<string, number[][]> = {
   ".": [
     [1, 5],
@@ -68,6 +69,13 @@ const PUNCT: Record<string, number[][]> = {
     [2, 5],
     [1, 6],
     [2, 6],
+  ],
+  "~": [
+    [1, 2],
+    [0, 3],
+    [2, 3],
+    [4, 3],
+    [3, 4],
   ],
 };
 
@@ -86,10 +94,10 @@ function DotPunct({ ch }: { ch: string }) {
 
 /** Doto text with dot-matrix punctuation (and real characters for readers). */
 export function DotText({ text }: { text: string }) {
-  const parts = text.split(/([.:])/);
+  const parts = text.split(/([.:~])/);
   return (
     <>
-      {parts.map((part, i) => (part === "." || part === ":" ? <DotPunct key={i} ch={part} /> : part ? <span key={i}>{part}</span> : null))}
+      {parts.map((part, i) => (PUNCT[part] ? <DotPunct key={i} ch={part} /> : part ? <span key={i}>{part}</span> : null))}
     </>
   );
 }

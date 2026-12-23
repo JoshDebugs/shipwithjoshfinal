@@ -38,7 +38,7 @@ type NowItem = {
 const building: NowItem[] = [
   {
     headline: "LazyBull",
-    body: "AI-simplified trading. Built, shipped, currently in conversations with potential buyers.",
+    body: "Quant trading, without the PhD. A working prototype, getting ready for a private beta.",
     accent: true,
   },
   {
@@ -92,20 +92,12 @@ const openTo: NowItem[] = [
     body: "AI products + animated marketing sites only.",
   },
   {
-    headline: "LazyBull acquisition conversations",
-    body: "Serious offers, real conversations.",
-  },
-  {
     headline: "Coffee with operators",
     body: "AI / quant / founder-tools space. especially if you've shipped something I'd recognize.",
   },
 ];
 
 const helpWith: NowItem[] = [
-  {
-    headline: "Selling a small AI product",
-    body: "If you've sold one. DM or email. I want unvarnished notes.",
-  },
   {
     headline: "Second-brain systems at scale",
     body: "Show me what worked for you. Mine is still messy.",

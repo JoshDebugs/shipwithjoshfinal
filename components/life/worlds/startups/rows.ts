@@ -29,12 +29,13 @@ export type Row = {
   h: readonly [number, number];
   text?: string;
   right?: string;
-  /** Amount after the ₹ sign (drawn as a dot-matrix glyph), e.g. "70K". */
+  /** Amount after the ₹ sign (drawn as a dot-matrix glyph), e.g. "50K". */
   money?: string;
   /** Screen-reader text for a status that is only drawn (stamp, ribbon, tag). */
   sr?: string;
 };
 
+/** Every fact here must match the case studies in lib/data/projects.ts. */
 export const ROWS: readonly Row[] = [
   { id: "top", kind: "gap", h: [18, 14] },
   { id: "stars", kind: "stars", h: [30, 24], text: "*** THE RECEIPTS ***" },
@@ -50,25 +51,25 @@ export const ROWS: readonly Row[] = [
   { id: "r1", kind: "rule2", h: [16, 14] },
   { id: "s-no", kind: "itemno", h: [26, 22], text: "ITEM #001", right: "2025" },
   { id: "s-name", kind: "name", h: [44, 36], text: "STARSCALE" },
-  { id: "s-desc", kind: "desc", h: [24, 21], text: "HIGH-END ANIMATED WEBSITES" },
-  { id: "s-amt", kind: "amount", h: [32, 28], text: "3 CLIENTS", money: "70K" },
+  { id: "s-desc", kind: "desc", h: [24, 21], text: "ONE-PERSON WEB STUDIO" },
+  { id: "s-amt", kind: "amount", h: [32, 28], text: "1 CLIENT", right: "~10 DAYS" },
   { id: "s-stamp", kind: "gap", h: [80, 66], sr: "Shipped." },
   // ------------------------------------------------------------ Frags n Flavs
   { id: "r2", kind: "rule1", h: [16, 14] },
-  { id: "f-no", kind: "itemno", h: [26, 22], text: "ITEM #002", right: "JAN–MAR 2026" },
+  { id: "f-no", kind: "itemno", h: [26, 22], text: "ITEM #002", right: "FEB–APR 2026" },
   { id: "f-name", kind: "name", h: [44, 36], text: "FRAGS N FLAVS" },
   { id: "f-desc", kind: "desc", h: [24, 21], text: "PREMIUM INSTANT GIFTING" },
   { id: "f-ribbon", kind: "gap", h: [48, 42], sr: "Gift receipt: price hidden." },
-  { id: "f-amt", kind: "amount", h: [32, 28], text: "3 MONTHS", money: "42K" },
-  { id: "f-note", kind: "note", h: [30, 26], text: "KIDDING:", money: "42K", right: "IN 3 MONTHS." },
-  { id: "f-stamp", kind: "gap", h: [96, 82], sr: "Live + sold IRL." },
+  { id: "f-amt", kind: "amount", h: [32, 28], text: "51 BOXES", money: "50K" },
+  { id: "f-note", kind: "note", h: [30, 26], text: "KIDDING:", money: "50K", right: "IN SALES." },
+  { id: "f-stamp", kind: "gap", h: [96, 82], sr: "Sold IRL." },
   // ----------------------------------------------------------------- LazyBull
   { id: "r3", kind: "rule1", h: [16, 14] },
   { id: "l-no", kind: "itemno", h: [26, 22], text: "ITEM #003", right: "2026" },
   { id: "l-name", kind: "name", h: [44, 36], text: "LAZYBULL" },
-  { id: "l-desc", kind: "desc", h: [24, 21], text: "AI-SIMPLIFIED TRADING" },
+  { id: "l-desc", kind: "desc", h: [24, 21], text: "QUANT TRADING, WITHOUT THE PHD" },
   { id: "l-amt", kind: "amount", h: [32, 28], text: "BUILD TIME", right: "2 DAYS" },
-  { id: "l-tag", kind: "gap", h: [40, 96], sr: "For sale." },
+  { id: "l-tag", kind: "gap", h: [40, 96], sr: "Still building." },
   // ------------------------------------------------------------------- footer
   { id: "r4", kind: "rule2", h: [16, 14] },
   { id: "items", kind: "total", h: [28, 24], text: "ITEMS", right: "3" },
@@ -99,5 +100,5 @@ export const DOTO = (k: RowKind) => k === "stars" || k === "head" || k === "name
  */
 export const STAMP_LAND = {
   s: { row: "s-stamp", x: 0.55, w: [0.5, 0.56], dy: 2, tilt: -6 },
-  f: { row: "f-stamp", x: 0.5, w: [0.48, 0.54], dy: 2, tilt: 4 },
+  f: { row: "f-stamp", x: 0.5, w: [0.58, 0.64], dy: 2, tilt: 4 },
 } as const;

@@ -118,7 +118,7 @@ The 10/10 set across the site:
   - "Quant trading, without the PhD": Academy → Playground → Terminal, plus a Community.
   - **North-star metric:** learners who ship a validated strategy.
   - **The beta must prove:** activation, week-4 retention, willingness to pay and evidence quality.
-  - **Pricing hypothesis:** Free, Plus ₹499 / $12, Pro ₹1,499 / $39.
+  - **Pricing hypothesis:** Free, Plus ₹499 / $12, Pro ₹1,499 / $39. (The live page charges ₹399 / $19 and ₹799 / $39 a month; the case study uses the live Plus price.)
   - **Beachhead:** aspiring quants on Indian engineering campuses, reached through contests.
   - **Compliance by design:** education first, paper first, live trading only through regulated brokers.
 
@@ -148,7 +148,7 @@ The 10/10 set across the site:
   8. next (the private beta)
 - [ ] **Phrase the $5k decision carefully.** Your own problem slide says 87.7% of F&O traders lose money, so "so they actually trade real money" will draw an ethics question. Frame it as making practice realistic. That matches the deck: paper first, then live only through regulated brokers.
 - [ ] **Teamwork score goes up:** a three-person founding team with clear roles. Ask both co-founders before naming them on the site.
-- [x] **Decided: building it, not selling.** Done on the case study, the home page's Work section and the meta description (status "live · building", 9 early testers, no buy button). **Still left:** the /life startups chapter's animated "FOR SALE" swing tag. It needs design work, not a text swap. Replace "for sale", the "want to buy LazyBull?" call-to-action and the "asset, not project" stat with a "prototype → private beta" status, matching the deck. The 8-week sprint becomes the private beta.
+- [x] **Decided: building it, not selling.** Done on the case study, the home page's Work section and the meta description (status "live · building", 9 early testers, no buy button). The /life receipt's "FOR SALE" tag now reads "STILL BUILDING", and /now no longer offers LazyBull for sale. The rest of the change: replace "for sale", the "want to buy LazyBull?" call-to-action and the "asset, not project" stat with a "prototype → private beta" status, matching the deck. The 8-week sprint becomes the private beta.
 
 ### Frags n Flavs: 6 → 8.5
 

@@ -6,7 +6,7 @@
  * An ink print shop. A fat printer slot glows along the bottom edge and a live
  * thermal receipt feeds out of it as you scroll: rows burn in left to right,
  * old rows roll back over the top, and the paper billows with scroll speed.
- * Each startup gets stamped (SHIPPED / LIVE + SOLD IRL) or tagged (FOR SALE)
+ * Each startup gets stamped (SHIPPED, SOLD IRL) or tagged (STILL BUILDING)
  * and floods the room with its own halftone. Then BEEP, the receipt tears
  * off and flies at the camera, and the price gun's last sticker — a bicep —
  * is left on the slot. The next portal is born from it.
@@ -24,7 +24,7 @@ import { RowInk } from "./RowInk";
 import { IDX, ROWS, STAMP_LAND } from "./rows";
 import { Stamp, StampRig } from "./Stamp";
 import { Printer } from "./Printer";
-import { SwingTag } from "./SwingTag";
+import { SwingTag, tagLayout } from "./SwingTag";
 import { B, rowBottomY } from "./timeline";
 import { wordEm } from "./words";
 
@@ -410,7 +410,7 @@ export default function StartupsWorld({ progress }: WorldProps) {
           </div>
         </div>
 
-        {/* 002 · LIVE + SOLD IRL */}
+        {/* 002 · SOLD IRL */}
         <div {...overlay(IDX["f-stamp"])} aria-hidden>
           <StampRig
             refs={{
@@ -423,13 +423,13 @@ export default function StartupsWorld({ progress }: WorldProps) {
             width={rw * STAMP_LAND.f.w[g.mobile ? 1 : 0]}
             color={C.teal}
           >
-            <Stamp id="sold" lines={["LIVE +", "SOLD IRL"]} label="Live + sold IRL" color={C.teal} width={rw * STAMP_LAND.f.w[g.mobile ? 1 : 0]} seed={23} />
+            <Stamp id="sold" lines={["SOLD IRL"]} color={C.teal} width={rw * STAMP_LAND.f.w[g.mobile ? 1 : 0]} seed={12} />
           </StampRig>
         </div>
 
-        {/* 003 · FOR SALE swing tag */}
+        {/* 003 · STILL BUILDING swing tag */}
         <div {...overlay(tagRow)} aria-hidden>
-          <SwingTag g={g} R={R} rowH={g.h[tagRow]} />
+          <SwingTag g={g} rowH={g.h[tagRow]} R={R} />
         </div>
 
         {/* BEEP. */}
@@ -531,14 +531,12 @@ function wordLayout(g: Geo, k: number) {
 
 /** Where each flood's ring starts (stage px, shifted by the canvas bleed). */
 function floodsFor(g: Geo): Flood[] {
-  const u = g.u;
   const sRow = IDX["s-stamp"];
   const fRow = IDX["f-stamp"];
   const tagRow = g.mobile ? IDX["l-tag"] : IDX["l-name"];
-  const tagY = g.mobile
-    ? rowBottomY(g, tagRow, B.tagHit) - g.h[tagRow] + 10 * u + 8 * u + 32 * u
-    : rowBottomY(g, tagRow, B.tagHit) - g.h[tagRow] * 0.5 + 10 * u + 14 * u + 46 * u;
-  const tagX = g.mobile ? g.cx : g.rx + g.rw + 52 * u;
+  const tag = tagLayout(g, g.h[tagRow]);
+  const tagX = g.rx + tag.pivot.x;
+  const tagY = rowBottomY(g, tagRow, B.tagHit) - g.h[tagRow] + tag.pivot.y + tag.str + tag.h / 2;
   const st = stickerRect(g);
   return [
     {

@@ -113,8 +113,8 @@ Portal chain (icon that opens INTO each world): bridge → `mic` → Anchoring �
 
 ### 08 · Startups (age 17) — "The Receipts"
 - Concept: `#8 Startups`, **concepts[1]**. Folder `startups`, bg ink, enters via `receipt`, **exits via `bicep`** (after the receipt tears off and flies at the camera, a small bicep stamp/sticker is left on the slot or the final sticker the price gun fires is the bicep; register origin there).
-- Facts (exact): **StarScale** (2025) — high-end animated websites, ₹70k across 3 clients, shipped. **Frags n Flavs** (Jan–Mar 2026) — premium instant gifting, ₹42k in 3 months, live + sold IRL. **LazyBull** (2026) — AI-simplified trading, built in 2 days, for sale. Headline "Then I started building." (3 startups).
-- Riso mapping: ink room; printer slot ink with a sun glow; receipt paper with ink print (Doto ROND + Space Mono); stamps: SHIPPED cobalt, LIVE + SOLD IRL teal, FOR SALE pink; gift ribbon pink; price-gun stickers sun; background overprint words in pink/cobalt at low alpha.
+- Facts (exact): **StarScale** (2025) — one-person web studio, 1 client, about 10 days, shipped. **Frags n Flavs** (Feb–Apr 2026) — premium instant gifting, 51 boxes, ₹50k in sales, sold IRL. **LazyBull** (2026) — quant trading without the PhD, v1 built in 2 days, still building. They must match `lib/data/projects.ts`. Headline "Then I started building." (3 startups).
+- Riso mapping: ink room; printer slot ink with a sun glow; receipt paper with ink print (Doto ROND + Space Mono); stamps: SHIPPED cobalt, SOLD IRL teal, LazyBull's STILL BUILDING tag pink; gift ribbon pink; price-gun stickers sun; background overprint words in pink/cobalt at low alpha.
 - Overrides: replace the concept's halftone-shockwave *shader* with CSS/SVG/Canvas 2D halftone rings (no WebGL in this world). The price-gun cursor is desktop-only; on touch, taps slap stickers.
 
 ### 09 · Fitness (age 18) — "Heat Signature"

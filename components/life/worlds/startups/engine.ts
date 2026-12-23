@@ -34,7 +34,6 @@ export type Refs = {
   bow: HTMLDivElement | null;
   giftTag: HTMLDivElement | null;
   bar: HTMLDivElement | null;
-  swing: HTMLDivElement | null;
   swingWrap: HTMLDivElement | null;
   laser: HTMLDivElement | null;
   beep: HTMLDivElement | null;
@@ -71,7 +70,6 @@ export function emptyRefs(): Refs {
     bow: null,
     giftTag: null,
     bar: null,
-    swing: null,
     swingWrap: null,
     laser: null,
     beep: null,
@@ -98,7 +96,7 @@ export const WORDS: { lines: string[]; a: number; b: number }[] = [
   { lines: ["YOU WANTED", "RECEIPTS?"], a: -1, b: B.sStampHit },
   { lines: ["SHIPPED."], a: B.sStampHit, b: B.fStampHit },
   { lines: ["SOLD IRL."], a: B.fStampHit, b: B.tagHit },
-  { lines: ["FOR SALE."], a: B.tagHit, b: B.flyA },
+  { lines: ["BUILDING."], a: B.tagHit, b: B.flyA },
   { lines: ["VISIT AGAIN."], a: B.flyA + 0.02, b: 2 },
 ];
 
@@ -123,7 +121,7 @@ function lcdText(p: number): string {
   if (p < B.fStampA) return "KIDDING";
   if (p < 0.51) return "STAMPED";
   if (p < B.turboB + 0.002) return "TURBO";
-  if (p < 0.62) return "FOR SALE";
+  if (p < 0.62) return "BUILDING";
   if (p < B.laserA) return "ITEMS 3";
   if (p < B.beepA) return "SCANNING";
   if (p < B.tearA) return "BEEP";
@@ -203,7 +201,7 @@ export class Engine {
       if (Math.abs(this.vel[i]) > 0.05 || Math.abs(this.psi[i]) > 0.05) moving = true;
     }
 
-    // FOR SALE tag: a pendulum nudged by the paper's own motion
+    // the swing tag: a pendulum nudged by the paper's own motion
     const wt = Math.PI * 2 * 0.9;
     const ta = wt * wt * (clamp(-this.vSmooth * 0.012, -16, 16) - this.swingA) - 2 * 0.12 * wt * this.swingV;
     this.swingV += ta * dt;
@@ -397,7 +395,7 @@ export class Engine {
     }
     this.stamp(p, r.stampF, r.stampFShadow, r.stampFSpatter, B.fStampA, B.fStampHit, STAMP_LAND.f.tilt);
 
-    // ------------------------------------------------- 003 · FOR SALE tag
+    // ------------------------------------------------- 003 · the swing tag
     if (r.swingWrap) {
       const t = range(p, B.tagA, B.tagHit);
       const fall = -168 * (1 - easeInCubic(t));
