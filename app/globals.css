@@ -3,6 +3,8 @@
 
 /* a phone held sideways, or a small window zoomed in */
 @custom-variant short (@media (max-height: 540px));
+/* where "checkout my life" fits on one row: ONE_ROW in components/home/life-link/letters.ts is the same */
+@custom-variant one-row (@media (min-width: 900px) or ((max-height: 540px) and (orientation: landscape)));
 
 @theme {
   --color-bg: #0a0a0a;

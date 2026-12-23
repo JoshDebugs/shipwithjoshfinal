@@ -7,7 +7,7 @@ Personal site of Joshmann Singh: work, case studies, a monthly now page, a study
 - [Next.js 15](https://nextjs.org) (App Router), React 19, TypeScript
 - Tailwind CSS v4
 - framer-motion, Lenis (smooth scroll), GSAP (shared ticker)
-- three.js with React Three Fiber (the Work billboard and the /life worlds)
+- three.js with React Three Fiber (the Work billboard and the /life worlds), and on its own for the hole in "checkout my life"
 - React Flow with dagre (the roadmap mind map)
 
 ## Getting started
@@ -45,6 +45,7 @@ components/
   layout/               app shell: frame, top nav, intro, cursor, swipe navigation
   home/                 home page sections
     work/               the Work billboard: its 3D scene, its choreography, the scroll that turns it
+    life-link/          "checkout my life", the way into /life: the hole in its o, the 3D things in it, the fall
   case-study/           case-study body
   lab/                  Lab project page body
   roadmap/              roadmap mind map
@@ -63,7 +64,7 @@ public/assets/          images (Lab covers in lab/, the billboard's posters in w
 scripts/chrome.mjs      headless Chrome, shared by the two image renderers below
 scripts/lab-covers/     Lab card cover art and its renderer
 scripts/billboard/      billboard posters, 3D letters and still pictures, and their renderer
-docs/                   design notes (/life, the Work section, the PM plan)
+docs/                   design notes (/life, the Work section, the link into /life, the PM plan)
 ```
 
 ## Editing content

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { fadeUp } from "@/lib/motion";
 import { Magnetic } from "../ui/Magnetic";
+import { LifeLink } from "./LifeLink";
 import Image from "next/image";
 
 const EMAIL = "workaddressjosh@gmail.com";
@@ -54,13 +55,6 @@ const socials = [
   },
 ];
 
-const meta = [
-  { label: "location", value: "chandigarh, india" },
-  { label: "timezone", value: "ist · utc+5:30" },
-  { label: "status", value: "open to roles + select freelance" },
-  { label: "response", value: "usually under 24h" },
-];
-
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const lenis = useLenis();
@@ -88,7 +82,8 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-bg">
+    // it reaches down over the page's padding, so what stands out of the o isn't cut off short of the frame
+    <section id="contact" className="relative overflow-y-clip bg-bg md:-mb-4 md:pb-4">
       {/* Heading */}
       <div className="relative px-6 md:px-12 pt-20 md:pt-32 pb-12 md:pb-16">
         <motion.div
@@ -230,7 +225,7 @@ export function Contact() {
       </div>
 
       {/* Social grid */}
-      <div className="px-6 md:px-12 pb-4 md:pb-6">
+      <div className="px-6 md:px-12">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -317,43 +312,7 @@ export function Contact() {
         </motion.div>
       </div>
 
-      {/* Meta strip */}
-      <div className="px-6 md:px-12 pb-16 md:pb-24">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-10%" }}
-          variants={{
-            hidden: {},
-            show: {
-              transition: { staggerChildren: 0.06, delayChildren: 0.1 },
-            },
-          }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3"
-        >
-          {meta.map((m) => (
-            <motion.div
-              key={m.label}
-              variants={{
-                hidden: { opacity: 0, y: 12 },
-                show: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-                },
-              }}
-              className="rounded-md border border-line bg-bg-soft/40 px-4 py-3"
-            >
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-                {m.label}
-              </div>
-              <div className="mt-1.5 text-sm text-fg">
-                {m.value}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+      <LifeLink />
 
       {/* Footer */}
       <div className="border-t border-line px-6 md:px-12 py-6 md:py-8">

@@ -35,6 +35,15 @@ export function markIntroRevealed() {
   window.dispatchEvent(new Event(INTRO_REVEAL_EVENT));
 }
 
+/**
+ * Something else covers the screen while the page under it changes (the fall into /life,
+ * components/home/life-link/hole.ts): the new page's entrance waits for the next
+ * `markIntroRevealed()`, as it does under the intro.
+ */
+export function holdReveal() {
+  document.documentElement.classList.remove("intro-reveal");
+}
+
 /** Re-renders when the overlay opens. False during a first load's hydration, true on later navigations. */
 export function useIntroRevealed(): boolean {
   const [revealed, setRevealed] = useState(introRevealed);
